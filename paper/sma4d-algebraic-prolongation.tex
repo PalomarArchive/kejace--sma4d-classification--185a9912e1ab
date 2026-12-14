@@ -1,0 +1,1745 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,amsthm,upref,booktabs,array}
+\usepackage[hyphens]{url}
+\usepackage[hidelinks]{hyperref}
+\urlstyle{same}
+\hypersetup{
+ pdftitle={Algebraic prolongation of integrable symplectic Monge--Ampere equations in four dimensions: binary quartics, Petrov types, and the six Doubrov--Ferapontov normal forms},
+ pdfsubject={Symplectic Monge--Ampere equations, Lagrangian Grassmannian LG(4,8), Gibbons--Tsarev compatibility, half-flatness, binary quartics, Petrov classification}
+}
+\usepackage{enumitem}
+\setlist{topsep=3pt,partopsep=0pt,parsep=1pt,itemsep=1pt}
+\usepackage{tikz}
+\usepackage{tikz-cd}
+\usetikzlibrary{arrows.meta,positioning,calc}
+\emergencystretch=2em
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{problem}[theorem]{Problem}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{example}[theorem]{Example}
+
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\K}{\mathbb{K}}
+\newcommand{\PP}{\mathbb{P}}
+\newcommand{\Sym}{\operatorname{Sym}}
+\newcommand{\LG}{\operatorname{LG}}
+\newcommand{\OG}{\operatorname{OG}}
+\newcommand{\Sp}{\operatorname{Sp}}
+\newcommand{\GL}{\operatorname{GL}}
+\newcommand{\SL}{\operatorname{SL}}
+\newcommand{\SO}{\operatorname{SO}}
+\newcommand{\Ugrp}{\operatorname{U}}
+\newcommand{\Weyl}{\operatorname{Weyl}}
+\newcommand{\Ric}{\operatorname{Ric}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\adj}{\operatorname{adj}}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\Gram}{\operatorname{Gram}}
+\newcommand{\owedge}{\mathbin{\bigcirc\mspace{-15mu}\wedge\mspace{3mu}}}
+\newcommand{\slalg}{\mathfrak{sl}}
+\newcommand{\spalg}{\mathfrak{sp}}
+\newcommand{\soalg}{\mathfrak{so}}
+% Additional notation for this paper
+\newcommand{\Mhat}{\widehat{M}}
+\newcommand{\Stab}{\operatorname{Stab}}
+\newcommand{\nd}{\mathrm{nd}}
+\newcommand{\Wt}{\widetilde{W}}
+\newcommand{\ip}[2]{\langle #1, #2\rangle}
+
+\IfFileExists{gitrev.tex}{\input{gitrev.tex}}{\def\gitrev{c7099ba}}
+\title{Algebraic prolongation of integrable symplectic\\
+Monge--Amp\`ere equations in four dimensions\\[4pt]
+{\Large binary quartics, Petrov types, and the six Doubrov--Ferapontov normal forms}}
+\author{Kristoffer Josefsson}
+\date{14 December 2026\\ {\small commit \gitrev}}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+A symplectic Monge--Amp\`ere equation in four independent variables is a
+hyperplane section $X$ of the Lagrangian Grassmannian $\LG(4,8)$ in its
+Pl\"ucker embedding into $\PP(\Lambda^4_0\C^8) = \PP^{41}$, and Doubrov and
+Ferapontov~\cite{DF10} showed that the nondegenerate integrable ones form six
+$\Sp(8,\C)$-classes: the linear wave, second, modified and first heavenly,
+Husain, and general heavenly equations. We give a direct algebraic derivation
+of this classification by prolongation of the three-phase Gibbons--Tsarev
+test, answering~\cite[Problem~8.2]{Jos26}. At a nondegenerate point the
+symbol identifies $\C^4$ with $S \otimes S'$, and the $20$-dimensional space
+of quadratic minor forms splits as two spaces of binary quartics (the
+half-Weyl parts) plus a $10$-dimensional part removable by a symplectic
+shear. \emph{Second order:} the test forces one binary quartic to vanish,
+leaving a pure half-Weyl $2$-jet $W_M$ with $M \in S^4 S'^*$. \emph{Third
+order:} a single identity for binary quartics forces the cubic part to be
+$-\tfrac14 I(M)\, e_3(G_0 U)$. \emph{Fourth order:} the Cayley--Hamilton
+identity $\Mhat^3 = I\,\Mhat + 2J$ for the trace-free operator induced by $M$ on
+$S^2 S'$ forces the quartic part to be $-J(M)\det U$. Hence every integrable
+germ is $\Sp(8,\C)$-equivalent to
+\[
+ F_M(U) = \tr(G_0 U) + W_M(U) - \tfrac{1}{4} I(M)\, e_3(G_0 U) - J(M) \det U ,
+\]
+where $I$ and $J$ are the classical invariants of $M$. We then prove that the
+stabiliser of an integrable $X$ acts transitively on its nondegenerate locus,
+so that the $\GL_2(\C)$-orbit of $M$ is a complete invariant: the six
+normal forms are exactly the six Petrov types $O$, $N$, $III$, $D$, $II$, $I$
+of binary quartics, with the cross-ratio as the modulus of the general heavenly family, and the
+infinitesimal symmetry algebra dimensions $16, 14, 13, 13, 12, 12$ in
+$\spalg(8,\C)$ are $12 + \dim \mathfrak{stab}_{\mathfrak{gl}_2}(M)$. All
+theorems---including unconditional formal Gibbons--Tsarev integrability of
+every $X_M$ and of all six equations without external input---are also
+formally verified in Lean~4 over any algebraically closed field of
+characteristic zero.
+\end{abstract}
+
+% =====================================================================
+\section{Introduction}
+\label{sec:intro}
+
+\subsection{Background and the problem}
+
+A second-order equation $F(D^2 u) = 0$ for a function $u$ of four variables
+is of \emph{symplectic Monge--Amp\`ere} (SMA) type if $F$ is a linear
+combination of the minors of the Hessian matrix $U = (u_{ij}) \in \Sym_4(\C)$.
+There are $1 + 10 + 20 + 10 + 1 = 42$ linearly independent minors, which are
+the Pl\"ucker coordinates of the Lagrangian graph $L_U = \{(x, Ux)\}$ in
+$\C^8$, so an SMA equation is the same thing as a hyperplane section $X$ of
+the $10$-dimensional Lagrangian Grassmannian
+$\LG(4,8) \subset \PP(\Lambda^4_0 \C^8) = \PP^{41}$, and the natural
+equivalence group is $\Sp(8,\C)$~\cite{DF10,FHK10}.
+
+Doubrov and Ferapontov~\cite[Theorem~4]{DF10} classified the nondegenerate
+SMA equations that are integrable by the method of hydrodynamic reductions:
+up to $\Sp(8,\C)$ there are exactly six,
+\begin{equation}
+\label{eq:df-list}
+\begin{aligned}
+ &u_{11} - u_{22} - u_{33} - u_{44} = 0 && \text{(linear wave)},\\
+ &u_{13} + u_{24} + u_{11} u_{22} - u_{12}^2 = 0 && \text{(second heavenly~\cite{Ple75})},\\
+ &u_{13} = u_{12} u_{44} - u_{14} u_{24} && \text{(modified heavenly)},\\
+ &u_{13} u_{24} - u_{14} u_{23} = 1 && \text{(first heavenly~\cite{Ple75})},\\
+ &u_{11} + u_{22} + u_{13} u_{24} - u_{14} u_{23} = 0 && \text{(Husain~\cite{Hus94})},\\
+ &\alpha u_{12} u_{34} + \beta u_{13} u_{24} + \gamma u_{14} u_{23} = 0,\ \ \alpha + \beta + \gamma = 0 && \text{(general heavenly)}.
+\end{aligned}
+\end{equation}
+Their proof normalises the equation by the symplectic group and then examines
+the integrability conditions case by case with computer algebra.
+Ferapontov, Kruglikov, and Novikov~\cite[Theorems~3 and~4]{FKN21} later
+showed that every nondegenerate integrable Hirota-type equation in four
+dimensions is of SMA type and that integrability is equivalent to
+half-flatness of the characteristic conformal structure on every solution
+(see also~\cite{BFKN20,CK21}). Kruglikov and Morozov~\cite[Section~4.2]{KM14}
+observed that the six equations can be labelled by the six Petrov types, in
+agreement with the dimensions $16, 14, 13, 13, 12, 12$ of their symmetry
+algebras in $\spalg(8,\C)$.
+
+In higher dimensions the picture collapses: for $d \ge 5$ the three-phase
+Gibbons--Tsarev test forces the whole Weyl part of the second jet to vanish
+and every nondegenerate integrable equation is linearisable~\cite{Jos26}. The
+mechanism is the irreducibility of the variety $\OG(2,d)$ of totally null
+$2$-planes for $d \ge 5$; in four dimensions
+$\OG(2,4) \cong \PP^1_\alpha \sqcup \PP^1_\beta$ is reducible, only one half
+of the Weyl part is killed, and the nonlinear equations~\eqref{eq:df-list}
+survive. This left open the question of how the surviving half-Weyl $2$-jet
+propagates to the higher jets:
+
+\begin{quote}
+\emph{Give a direct, computer-free prolongation proof in dimension $n = 4$
+showing how third- and fourth-order half-flatness on the $42$-dimensional
+primitive Pl\"ucker space $\Lambda^4_0\C^8$ determine the higher jets from a
+pure half-Weyl $2$-jet $M \in S^2_0(\Lambda^2_\pm)$, recovering the six
+Doubrov--Ferapontov normal-form types purely
+algebraically}~\cite[Problem~8.2]{Jos26}.
+\end{quote}
+
+The present paper answers this question. The key observation is that the
+half-Weyl module $S^2_0(\Lambda^2_\pm)$ is the space of binary quartics, and
+that the higher jets are governed by the two classical invariants of a binary
+quartic.
+
+\subsection{Conventions}
+
+Throughout we work over $\C$. We write $\C^4 = S \otimes S'$ with
+$S = S' = \C^2$, and index the coordinates of $x \in \C^4$ by pairs
+$AA' \in \{00', 01', 10', 11'\}$ in this order, so that a decomposable vector
+$a \otimes a'$ has coordinates
+$(a_0 a'_0,\ a_0 a'_1,\ a_1 a'_0,\ a_1 a'_1)$. For $a, b \in \C^2$ put
+$a \cdot b := a_0 b_1 - a_1 b_0$. The \emph{standard symbol} is
+\begin{equation}
+\label{eq:G0}
+ G_0 := \begin{pmatrix} 0&0&0&1\\ 0&0&-1&0\\ 0&-1&0&0\\ 1&0&0&0 \end{pmatrix},
+ \qquad
+ \tr(G_0 U) = 2(u_{14} - u_{23}), \qquad G_0^{-1} = G_0, \quad \det G_0 = 1,
+\end{equation}
+and $\ip{x}{y} := x^\top G_0\, y$. For a square matrix $Y$ we write
+$e_k(Y)$ for the elementary symmetric functions of its eigenvalues,
+$\det(1 + \lambda Y) = \sum_k \lambda^k e_k(Y)$.
+
+A \emph{binary quartic} is written with binomial coefficients,
+\begin{equation}
+\label{eq:quartic}
+ M(v) = m_0 v_0^4 + 4 m_1 v_0^3 v_1 + 6 m_2 v_0^2 v_1^2 + 4 m_3 v_0 v_1^3 + m_4 v_1^4 ,
+\end{equation}
+and $M(p,q,r,s)$ denotes its polarisation, the symmetric $4$-linear form with
+$M(v,v,v,v) = M(v)$; explicitly
+$M(p,q,r,s) = \sum M_{A'B'C'D'}\, p_{A'} q_{B'} r_{C'} s_{D'}$ with
+$M_{A'B'C'D'} = m_{A'+B'+C'+D'}$. Its classical invariants are
+\begin{equation}
+\label{eq:IJ}
+ I(M) = m_0 m_4 - 4 m_1 m_3 + 3 m_2^2 ,
+ \qquad
+ J(M) = \det \begin{pmatrix} m_0 & m_1 & m_2 \\ m_1 & m_2 & m_3 \\ m_2 & m_3 & m_4 \end{pmatrix},
+\end{equation}
+and $I^3 - 27 J^2$ is, up to a constant, the discriminant of $M$. The
+\emph{Petrov type}~\cite{Pen60,PR86} of $M$ records the multiplicities of its
+four roots in $\PP^1$: type $I$ $(1,1,1,1)$, $II$ $(2,1,1)$, $D$ $(2,2)$,
+$III$ $(3,1)$, $N$ $(4)$, and $O$ for $M = 0$. The group
+$\GL_2(\C)$ acts on quartics by $M \mapsto c\, (M \circ B)$,
+$c \in \C^*$, $B \in \SL_2(\C)$; its orbits are the five types
+$O$, $N$, $III$, $D$, $II$ together with the one-parameter family of
+type-$I$ orbits distinguished by the cross-ratio of the roots modulo
+permutations (equivalently, by $I^3/J^2$).
+
+For symmetric $2 \times 2$ matrices $\kappa, \lambda$ we set
+$M(\kappa, \lambda) := \sum M_{A'B'C'D'}\, \kappa_{A'B'} \lambda_{C'D'}$, so
+that $M(p p^\top, q q^\top) = M(p,p,q,q)$. Writing a symmetric $4\times 4$
+matrix in $2 \times 2$ blocks according to the first spinor index,
+\begin{equation}
+\label{eq:WM}
+ U = \begin{pmatrix} P & Q \\ Q^\top & R \end{pmatrix},
+ \qquad
+ W_M(U) := M(P, R) - M(Q_s, Q_s), \qquad Q_s := \tfrac12 (Q + Q^\top),
+\end{equation}
+is the \emph{half-Weyl quadratic form} of $M$; it is a linear combination of
+$2 \times 2$ minors of $U$ (Lemma~\ref{lem:WM}). The form $\Wt_A$ of the
+opposite chirality is obtained from $W_A$ by exchanging the roles of the two
+spinor indices, that is, by the substitution $u_{2j} \leftrightarrow u_{3j}$.
+
+\subsection{Main results}
+
+A hyperplane section $X = \{F = 0\} \subset \LG(4,8)$ is called
+\emph{integrable} if it has a nondegenerate point and passes the formal
+three-phase Gibbons--Tsarev test at every nondegenerate point
+(Definition~\ref{def:integrable}); by~\cite[Proposition~5.1]{Jos26} this holds
+whenever the equation is integrable by hydrodynamic reductions. We write
+$X^{\nd} \subset X$ for the set of nondegenerate points and $L_0$ for the
+point $U = 0$ of the graph chart.
+
+\begin{theorem}[Prolongation and normal form]
+\label{thm:normal-form}
+Let $X \subset \LG(4,8)$ be an integrable SMA hypersurface and let
+$p \in X^{\nd}$. Then there are $g \in \Sp(8,\C)$ with $g(p) = L_0$ and a
+binary quartic $M$ such that $g(X) = X_M$ is the hypersurface $F_M = 0$,
+\begin{equation}
+\label{eq:FM}
+ F_M(U) := \tr(G_0 U) + W_M(U) - \tfrac14 I(M)\, e_3(G_0 U) - J(M) \det U .
+\end{equation}
+More precisely, once the first jet is normalised to $\tr(G_0 U)$ and the
+second jet to a pure half-Weyl form $W_M$:
+\begin{enumerate}[label=\textup{(\roman*)}]
+\item \textup{(second order)} the Gibbons--Tsarev test at $p$ forces the
+half-Weyl part of the opposite chirality to vanish;
+\item \textup{(third order)} the test at $p$ forces the cubic part of $F$ to
+be $-\tfrac14 I(M)\, e_3(G_0 U)$;
+\item \textup{(fourth order)} the test at the points of $X$ near $p$ forces
+the quartic part of $F$ to be $-J(M) \det U$.
+\end{enumerate}
+Since $F$ is a polynomial of degree four, this determines $X$ completely.
+\end{theorem}
+
+In cofactor notation, with $U^{ij}$ the $(i,j)$ entry of $\adj U$,
+$e_3(G_0 U) = 2 (U^{14} - U^{23})$ and
+$F_M = 2(u_{14} - u_{23}) + W_M(U) - \tfrac12 I(M) (U^{14} - U^{23}) - J(M) \det U$.
+
+\begin{theorem}[Homogeneity and the complete invariant]
+\label{thm:homogeneity}
+Let $X \subset \LG(4,8)$ be an integrable SMA hypersurface.
+\begin{enumerate}[label=\textup{(\roman*)}]
+\item The stabiliser $\Stab(X) \subset \Sp(8,\C)$ acts transitively on
+$X^{\nd}$.
+\item The $\GL_2(\C)$-orbit of the quartic $M$ in
+Theorem~\ref{thm:normal-form} does not depend on the point $p$ or on the
+normalising element $g$; we call it the \emph{quartic invariant} of $X$. Two
+integrable SMA hypersurfaces are $\Sp(8,\C)$-equivalent if and only if their
+quartic invariants coincide.
+\item The infinitesimal stabiliser Lie algebra
+$\mathfrak{stab}_{\spalg(8,\C)}(X)$ has dimension
+$12 + \dim \mathfrak{stab}_{\mathfrak{gl}_2(\C)}(M)$ (agreeing with
+$\dim \Stab(X)$), that is
+$16, 14, 13, 13, 12, 12$ for the Petrov types $O$, $N$, $III$, $D$, $II$, $I$.
+\end{enumerate}
+\end{theorem}
+
+\begin{theorem}[The six Doubrov--Ferapontov types]
+\label{thm:six}
+The assignment $X \mapsto \GL_2(\C) \cdot M$ is a bijection between
+$\Sp(8,\C)$-classes of integrable SMA hypersurfaces in $\LG(4,8)$ and
+$\GL_2(\C)$-orbits of binary quartics. Under this bijection the six
+equations~\eqref{eq:df-list} correspond to the six Petrov types as in
+Table~\ref{tab:dictionary}; in particular they are pairwise inequivalent,
+every integrable SMA equation is equivalent to one of them, and two general
+heavenly equations with parameters $(\alpha:\beta:\gamma)$ and
+$(\alpha':\beta':\gamma')$ are equivalent if and only if the parameters
+agree up to a permutation.
+\end{theorem}
+
+\begin{table}[t]
+\centering
+\renewcommand{\arraystretch}{1.25}
+\begin{tabular}{@{}clcccl@{}}
+\toprule
+Type & roots of $M$ & representative $M$ & $(I, J)$ & $\dim \Stab(X_M)$ & equation in~\eqref{eq:df-list} \\
+\midrule
+$O$   & ---         & $0$                          & $(0,0)$   & $16$ & linear wave \\
+$N$   & $(4)$       & $v_0^4$                      & $(0,0)$   & $14$ & second heavenly \\
+$III$ & $(3,1)$     & $4 v_0^3 v_1$                & $(0,0)$   & $13$ & modified heavenly \\
+$D$   & $(2,2)$     & $6 v_0^2 v_1^2$              & $(3,-1)$  & $13$ & first heavenly \\
+$II$  & $(2,1,1)$   & $v_0^4 + 6 v_0^2 v_1^2$      & $(3,-1)$  & $12$ & Husain \\
+$I$   & $(1,1,1,1)$ & $v_0^4 + 6\mu v_0^2 v_1^2 + v_1^4$ & $(1 + 3\mu^2,\ \mu - \mu^3)$ & $12$ & general heavenly \\
+\bottomrule
+\end{tabular}
+\caption{The dictionary between Petrov types of the half-Weyl quartic $M$
+and the Doubrov--Ferapontov normal forms. In type~$I$,
+$I^3 - 27 J^2 = (1 - 9\mu^2)^2 \neq 0$.}
+\label{tab:dictionary}
+\end{table}
+
+The Petrov labels of~\cite{KM14} thereby acquire a literal meaning: the label
+of an integrable equation is the Petrov type of an honest binary quartic, the
+surviving half-Weyl part of the second jet of the hypersurface
+$X \subset \LG(4,8)$, and this type is the same at every nondegenerate point
+of $X$. (This is a statement about the extrinsic geometry of $X$; the Petrov
+type of the Weyl tensor of the conformal structure on an individual
+\emph{solution} is not fixed, see~\cite[Remark~4]{KM14}.)
+
+\paragraph{Provenance and formal verification.}
+The main results of this paper---Theorems~\ref{thm:normal-form},
+\ref{thm:homogeneity}, and~\ref{thm:six} (both realization and classification,
+including pairwise inequivalence and the permutation modulus) together with
+Proposition~\ref{prop:cone-symmetry}---have been formally verified in Lean~4
+over an arbitrary algebraically closed field of characteristic zero, using
+only standard foundational axioms and no external computer algebra. In the
+formalisation, global transitivity of $\Stab(X_M)$ on $X_M^{\nd}$ is proved
+directly for all six Doubrov--Ferapontov normal forms, yielding unconditional
+formal Gibbons--Tsarev integrability of every $X_M$ and of all six
+equations~\eqref{eq:df-list} without invoking the integrability result
+of~\cite{DF10}; the background PDE equivalence between hydrodynamic
+reductions and the formal three-phase Gibbons--Tsarev test
+(Definition~\ref{def:integrable}) remains cited from~\cite{DF10,FKN21,Jos26}.
+The hand proofs in Sections~\ref{sec:setup}--\ref{sec:df} are complete and
+computer-free, using from~\cite{Jos26} only the symplectic covariance of the
+Gibbons--Tsarev test and the irreducibility of Pl\"ucker hyperplane sections;
+the explicit polynomial identity of Proposition~\ref{prop:cone-symmetry}
+(which is kernel-verified in the Lean~4 development) and the two structural
+statements of Section~\ref{sec:models} (which remain paper results) are
+marked \emph{(computation)}.
+
+\paragraph{Organisation.}
+Section~\ref{sec:setup} recalls the Pl\"ucker description and the
+Gibbons--Tsarev test. Section~\ref{sec:spinors} develops the spinor calculus
+of minor forms. Sections~\ref{sec:second}, \ref{sec:third},
+and~\ref{sec:fourth} treat the second-, third-, and fourth-order conditions
+and prove Theorem~\ref{thm:normal-form}. Section~\ref{sec:homogeneity} proves
+Theorem~\ref{thm:homogeneity}, Section~\ref{sec:df} proves
+Theorem~\ref{thm:six}, Section~\ref{sec:models} discusses two further models
+of $X_M$, and Section~\ref{sec:open} lists open problems.
+
+% =====================================================================
+\section{Hyperplane sections of \texorpdfstring{$\LG(4,8)$}{LG(4,8)} and the Gibbons--Tsarev test}
+\label{sec:setup}
+
+\subsection{Pl\"ucker forms}
+
+Equip $\C^8 = \C^4 \oplus \C^4$ with the symplectic form
+$\omega((x,y),(x',y')) = x^\top y' - y^\top x'$. A Lagrangian subspace
+transverse to $0 \oplus \C^4$ is a graph $L_U = \{(x, Ux)\}$ with
+$U \in \Sym_4(\C)$, and $U \mapsto L_U$ is an affine chart of $\LG(4,8)$.
+An element $g = \begin{pmatrix} a & b \\ c & d \end{pmatrix} \in \Sp(8,\C)$
+acts by $U \mapsto g \cdot U := (c + dU)(a + bU)^{-1}$.
+
+\begin{lemma}[Pl\"ucker forms are minor forms]
+\label{lem:plucker}
+\begin{enumerate}[label=\textup{(\roman*)}]
+\item The restriction of the linear forms on $\Lambda^4 \C^8$ to the chart
+$U \mapsto \Lambda^4 L_U$ is the space $\mathcal{P}$ of linear combinations
+of minors of $U$ of all orders $0 \le k \le 4$. Its graded pieces have
+dimensions $1, 10, 20, 10, 1$, so $\dim \mathcal{P} = 42 = \dim \Lambda^4_0 \C^8$.
+\item For $F \in \mathcal{P}$ and $g \in \Sp(8,\C)$ the function
+\begin{equation}
+\label{eq:sp-on-forms}
+ (g^* F)(U) := F\big( (c + dU)(a + bU)^{-1} \big) \det(a + bU)
+\end{equation}
+again belongs to $\mathcal{P}$, and $\{g^* F = 0\} = g^{-1}\{F = 0\}$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(i) $\Lambda^4 L_U$ is spanned by the wedge of the columns of the $8 \times 4$
+matrix $\binom{1}{U}$, whose Pl\"ucker coordinates are its $4 \times 4$
+minors, that is, up to sign, the $k \times k$ minors $U_{I,J}$ of $U$
+($|I| = |J| = k$). Since $U$ is symmetric, $U_{I,J} = U_{J,I}$; this leaves
+$1$, $10$, $21$, $10$, $1$ minors of orders $0, \dots, 4$, and the $21$
+minors of order two satisfy the relation
+$U_{12,34} - U_{13,24} + U_{14,23} = 0$. Hence the piece of degree two has
+dimension at most $20$, and it is exactly $20$ by
+Lemma~\ref{lem:decomposition} below. The minors of order one and three are
+visibly independent (the latter are the entries of $\adj U$).
+
+(ii) The columns of $g \binom{1}{U} = \binom{a + bU}{c + dU}$ span $g L_U$,
+and $\binom{a+bU}{c+dU} = \binom{1}{g \cdot U}(a + bU)$. Taking fourth
+exterior powers, the Pl\"ucker vector of $g L_U$ computed from the left-hand
+side is a linear function of that of $L_U$, and computed from the right-hand
+side it is $\det(a + bU)$ times the Pl\"ucker vector of $L_{g \cdot U}$.
+\end{proof}
+
+Thus an SMA equation $F(D^2 u) = 0$, $F \in \mathcal{P}$, is a hyperplane
+section of $\LG(4,8)$, two equations are equivalent if their forms are
+related by~\eqref{eq:sp-on-forms} up to a constant factor, and by
+Lemma~\ref{lem:plucker}\textup{(i)} we may write, in the chart centred at a
+point of $X$,
+\begin{equation}
+\label{eq:F-graded}
+ F(U) = \tr(G U) + Q(U) + C(U) + c_4 \det U ,
+\end{equation}
+with $Q$ a combination of $2 \times 2$ minors and $C$ a combination of
+$3 \times 3$ minors. Every hyperplane section of $\LG(4,8)$ is reduced and
+irreducible~\cite[Lemma~2.2(i)]{Jos26}. We shall use three kinds of
+symplectic transformations, each of which preserves $\mathcal{P}$
+by~\eqref{eq:sp-on-forms}:
+\begin{equation}
+\label{eq:moves}
+\begin{aligned}
+ &\text{translations} && U \mapsto U + U_0, && F \mapsto F(U + U_0), \\
+ &\text{congruences}  && U \mapsto A^\top U A, && F \mapsto F(A^\top U A), \\
+ &\text{shears}       && U \mapsto U (1 + S U)^{-1}, && F \mapsto F\big(U(1 + SU)^{-1}\big) \det(1 + SU),
+\end{aligned}
+\end{equation}
+with $U_0, S \in \Sym_4(\C)$ and $A \in \GL_4(\C)$. Congruences and shears
+generate the stabiliser of the point $L_0$ in $\Sp(8,\C)$: an element with
+$c = 0$ has $d = a^{-\top}$ and acts by
+$U \mapsto a^{-\top} U (1 + a^{-1} b\, U)^{-1} a^{-1}$, with $a^{-1} b$
+symmetric.
+
+\subsection{Nondegenerate points and the Gibbons--Tsarev polynomial}
+
+Let $X = \{F = 0\}$ and $U \in X$. Following~\cite{Jos26} we write
+$dF_U(V) = \tr(G(U) V)$ with $G(U) \in \Sym_4(\C)$ the \emph{symbol},
+$H := d^2 F_U$ and $\mathcal{T} := d^3 F_U$ for the second and third
+differentials, $x \odot y := \tfrac12 (x y^\top + y x^\top)$, and
+\[
+ \ip{x}{y}_G := x^\top G(U)\, y, \qquad h(x,y) := H(x x^\top, y y^\top).
+\]
+The point $U$ is \emph{nondegenerate} if $\det G(U) \neq 0$; the null cone
+of $G(U)$ is $\mathcal{N}_G := \{x \in \C^4 : \ip{x}{x}_G = 0\}$.
+
+\begin{definition}[Gibbons--Tsarev polynomial; integrable SMA hypersurfaces]
+\label{def:integrable}
+For $x, y, z \in \C^4$ put $t := \ip{x}{y}_G$, $r := \ip{x}{z}_G$,
+$s := \ip{y}{z}_G$, $w := s x - r y$, and
+\begin{equation}
+\label{eq:five-term}
+\begin{aligned}
+ P_U(x,y,z) :={}& -\tfrac12\, h(x,y)\, h(w,z) - t r s\, \mathcal{T}(x x^\top, y y^\top, z z^\top) \\
+ & + t s\, h(x,z)\, H(x \odot z, y y^\top) + t r\, h(y,z)\, H(x x^\top, y \odot z)
+   - \tfrac12\, t^2\, h(x,z)\, h(y,z) .
+\end{aligned}
+\end{equation}
+The hypersurface $X$ \emph{passes the Gibbons--Tsarev test at} a
+nondegenerate point $U$ if $P_U$ vanishes identically on
+$\mathcal{N}_G^3$. It is \emph{integrable} if $X^{\nd} \neq \emptyset$ and
+$X$ passes the test at every point of $X^{\nd}$.
+\end{definition}
+
+The polynomial $P_U$ is the cleared form $2 r s t^2\, \mathcal{E}_U$ of the
+three-phase Gibbons--Tsarev residual $\mathcal{E}_U$~\cite{GT96,FK04b,FKN21},
+see~\cite[Lemma~5.2]{Jos26}. We use the following two facts.
+
+\begin{lemma}[\cite{Jos26}]
+\label{lem:imported}
+\begin{enumerate}[label=\textup{(\roman*)}]
+\item \textup{\cite[Proposition~5.1]{Jos26}} If $F(D^2 u) = 0$ is nondegenerate and
+integrable by hydrodynamic reductions, then $X$ passes the Gibbons--Tsarev
+test at every nondegenerate point.
+\item \textup{\cite[Lemma~5.5(i)]{Jos26}} Nondegeneracy of a point and the
+vanishing of $P_U$ on $\mathcal{N}_G^3$ are invariant under multiplication of
+$F$ by a nowhere vanishing function and under $\Sp(8,\C)$: if $\Phi$ is a
+symplectic map with $\delta \Phi_U(V) = N^{-\top} V N^{-1}$, then null
+triples of $G(U)$ are mapped to null triples at $\Phi(U)$ by
+$x \mapsto N^{-\top} x$, and the residual $\mathcal{E}$ is preserved.
+\end{enumerate}
+\end{lemma}
+
+In particular integrability, $X^{\nd}$, and all statements below are
+independent of the chart, and it suffices to work at $U = 0$.
+
+% =====================================================================
+\section{Spinor calculus of minor forms}
+\label{sec:spinors}
+
+Let $\mathcal{P}_k \subset \mathcal{P}$ denote the span of the $k \times k$
+minors. In this section the symbol is the standard one, $G = G_0$.
+
+\begin{lemma}[The null cone of $G_0$]
+\label{lem:null}
+\begin{enumerate}[label=\textup{(\roman*)}]
+\item $\ip{a \otimes a'}{b \otimes b'} = (a \cdot b)(a' \cdot b')$ for all
+$a, b \in S$ and $a', b' \in S'$.
+\item A vector $x \in \C^4$ is null if and only if it is decomposable,
+$x = a \otimes a'$.
+\item Two nonzero null vectors $a \otimes a'$ and $b \otimes b'$ are
+orthogonal if and only if $a \parallel b$ or $a' \parallel b'$. We call
+$(a \otimes b', a \otimes c')$ an \emph{$\alpha$-pair} and
+$(a \otimes c', b \otimes c')$ a \emph{$\beta$-pair}; they span the totally
+null planes $a \otimes S'$ and $S \otimes c'$.
+\item For $a, b, c \in \C^2$:\quad $(a \cdot b)\, c + (b \cdot c)\, a + (c \cdot a)\, b = 0$.
+\item Every $3$-dimensional subspace of $\C^4$ is spanned by null vectors.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(i) With the coordinate order $(00', 01', 10', 11')$,
+$\ip{x}{y} = x_1 y_4 + x_4 y_1 - x_2 y_3 - x_3 y_2$, which for
+$x = a \otimes a'$, $y = b \otimes b'$ equals
+$a_0 a'_0 b_1 b'_1 + a_1 a'_1 b_0 b'_0 - a_0 a'_1 b_1 b'_0 - a_1 a'_0 b_0 b'_1
+= (a_0 b_1 - a_1 b_0)(a'_0 b'_1 - a'_1 b'_0)$.
+(ii) $\ip{x}{x} = 2(x_1 x_4 - x_2 x_3)$ is twice the determinant of the
+$2 \times 2$ matrix $(x_{AA'})$, which vanishes exactly when the matrix has
+rank at most one. (iii) follows from (i). (iv) The left-hand side is
+trilinear and alternating in $(a, b, c) \in (\C^2)^3$, hence zero.
+(v) The restriction of $G_0$ to a hyperplane has rank at least $2$, and the
+null cone of a quadratic form of rank at least $2$ is not contained in a
+hyperplane.
+\end{proof}
+
+\begin{lemma}[Minor forms on sums of rank-one matrices]
+\label{lem:cauchy-binet}
+Let $x_1, \dots, x_m \in \C^4$, $c_1, \dots, c_m \in \C$, and
+$U = \sum_i c_i\, x_i x_i^\top$. For $K \subset \{1,\dots,m\}$ write
+$c_K = \prod_{i \in K} c_i$.
+\begin{enumerate}[label=\textup{(\roman*)}]
+\item A minor of order $k$ satisfies
+$U_{I,J} = \sum_{|K| = k} c_K\, (x_K)_I\, (x_K)_J$, where $(x_K)_I$ is the
+$k \times k$ minor of the matrix with columns $x_i$, $i \in K$, in the rows
+$I$. In particular every $F_k \in \mathcal{P}_k$ vanishes on matrices of rank
+less than $k$, and
+$F_k(c_1 x_1 x_1^\top + \dots + c_k x_k x_k^\top) = c_1 \cdots c_k\, F_k(x_1 x_1^\top + \dots + x_k x_k^\top)$.
+\item $e_k(G_0 U) = \sum_{|K| = k} c_K \det \Gram(x_K)$, where
+$\Gram(x_K) = (\ip{x_i}{x_j})_{i,j \in K}$.
+\item Let $F \in \mathcal{P}$ and $U_0 \in \Sym_4(\C)$. Then $h_{U_0}(x,y)$
+is the coefficient of $\lambda\mu$ in
+$F(U_0 + \lambda x x^\top + \mu y y^\top)$, and
+$\mathcal{T}_{U_0}(x x^\top, y y^\top, z z^\top)$ is the coefficient of
+$\lambda\mu\nu$ in $F(U_0 + \lambda x x^\top + \mu y y^\top + \nu z z^\top)$.
+For $F$ as in~\eqref{eq:F-graded} and $U_0 = 0$,
+\[
+ h(x,y) = Q(x x^\top + y y^\top), \qquad
+ \mathcal{T}(x x^\top, y y^\top, z z^\top) = C(x x^\top + y y^\top + z z^\top).
+\]
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(i) Write $U = X D X^\top$ with $X = (x_1 \cdots x_m)$ and
+$D = \diag(c_i)$ and apply the Cauchy--Binet formula. (ii) The matrices
+$G_0 X D X^\top$ and $D X^\top G_0 X$ have the same nonzero eigenvalues, and
+$e_k$ of the latter is the sum of its principal $k \times k$ minors
+$c_K \det \Gram(x_K)$. (iii) By (i), every minor is of degree at most one in
+each of $\lambda, \mu, \nu$, so the mixed derivatives at the origin are the
+mixed coefficients; for $U_0 = 0$ the mixed coefficients come from $Q$ and
+$C$ alone, again by (i).
+\end{proof}
+
+\begin{lemma}[The half-Weyl form $W_M$]
+\label{lem:WM}
+Let $M$ be a binary quartic and $W_M$ the quadratic form~\eqref{eq:WM}.
+\begin{enumerate}[label=\textup{(\roman*)}]
+\item $W_M \in \mathcal{P}_2$; explicitly
+\begin{equation}
+\label{eq:WM-explicit}
+\begin{aligned}
+ W_M(U) ={}& m_0 (u_{11} u_{33} - u_{13}^2)
+  + 2 m_1 \big(u_{11} u_{34} + u_{12} u_{33} - u_{13}(u_{14} + u_{23})\big) \\
+ & + m_2 \big(u_{11} u_{44} + 4 u_{12} u_{34} + u_{22} u_{33} - 2 u_{13} u_{24} - (u_{14} + u_{23})^2\big) \\
+ & + 2 m_3 \big(u_{12} u_{44} + u_{22} u_{34} - u_{24}(u_{14} + u_{23})\big)
+  + m_4 (u_{22} u_{44} - u_{24}^2) .
+\end{aligned}
+\end{equation}
+\item Let $u_1, u_2 \in \C^4$ have blocks $u_i = (u_i^0, u_i^1)$ with
+$u_i^A \in \C^2$. Then
+\begin{equation}
+\label{eq:WM-rank2}
+ W_M(u_1 u_1^\top + u_2 u_2^\top) = M(\nu, \nu),
+ \qquad \nu := \text{symmetric part of } u_1^0 (u_2^1)^\top - u_2^0 (u_1^1)^\top .
+\end{equation}
+\item For null vectors $x = a \otimes a'$, $y = b \otimes b'$,
+$z = c \otimes c'$, the second differential $H = d^2 W_M$ satisfies
+\begin{equation}
+\label{eq:WM-h}
+ h(x,y) = (a \cdot b)^2\, M(a', a', b', b'),
+ \qquad
+ H(x \odot y, z z^\top) = (a \cdot c)(b \cdot c)\, M(a', b', c', c').
+\end{equation}
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(i) With $P_{A'B'} = u_{0A'\,0B'}$, $R_{A'B'} = u_{1A'\,1B'}$, and
+$Q_{A'B'} = u_{0A'\,1B'}$, the definition gives
+$M(P,R) = m_0 P_{00} R_{00} + 2 m_1 (P_{00} R_{01} + P_{01} R_{00})
++ m_2 (P_{00} R_{11} + P_{11} R_{00} + 4 P_{01} R_{01}) + \dots$ and similarly
+for $M(Q_s, Q_s)$ with $(Q_s)_{01} = \tfrac12 (u_{14} + u_{23})$; collecting
+terms gives~\eqref{eq:WM-explicit}. Each bracket is a sum of $2 \times 2$
+minors; for instance the coefficient of $m_2$ is
+$U_{14,14} + U_{23,23} + 2\, U_{14,23} + 2\, U_{13,24}$.
+
+(ii) For $U = u_1 u_1^\top + u_2 u_2^\top$ we have
+$P = \sum_i u_i^0 (u_i^0)^\top$, $R = \sum_i u_i^1 (u_i^1)^\top$, and
+$Q = \sum_i u_i^0 (u_i^1)^\top$. Since $M$ is totally symmetric,
+$M(Q_s, Q_s) = \sum_{i,j} M(u_i^0, u_i^1, u_j^0, u_j^1)$, and
+$M(P, R) = \sum_{i,j} M(u_i^0, u_i^0, u_j^1, u_j^1)$. The terms with $i = j$
+cancel, and the remaining ones are
+\[
+ M(u_1^0, u_1^0, u_2^1, u_2^1) + M(u_2^0, u_2^0, u_1^1, u_1^1) - 2 M(u_1^0, u_1^1, u_2^0, u_2^1) = M(\nu, \nu).
+\]
+
+(iii) For $u_1 = a \otimes a'$ and $u_2 = b \otimes b'$ the blocks are
+$u_1^A = a_A a'$, $u_2^A = b_A b'$, so
+$\nu = (a_0 b_1 - a_1 b_0)\, a' \odot b'$ and
+$h(x,y) = W_M(x x^\top + y y^\top) = (a \cdot b)^2 M(a', b', a', b')$ by
+Lemma~\ref{lem:cauchy-binet}\textup{(iii)}. Next,
+$h(x + y, z) = h(x,z) + 2 H(x \odot y, z z^\top) + h(y,z)$, and
+for $u_1 = x + y$, $u_2 = z$ we get
+$\nu = (a \cdot c)\, a' \odot c' + (b \cdot c)\, b' \odot c'$; comparing the
+mixed terms of $M(\nu,\nu)$ gives the second formula.
+\end{proof}
+
+For $S \in \Sym_4(\C)$ define the \emph{Ricci-type form}
+\begin{equation}
+\label{eq:RS}
+ R_S(U) := \tr(G_0 U) \tr(S U) - \tr(G_0 U S U)
+ = \sum_{i,j,k,l} (G_0)_{ij} S_{kl}\, (u_{ij} u_{kl} - u_{il} u_{jk}) \in \mathcal{P}_2 .
+\end{equation}
+A direct expansion gives, for all $x, y \in \C^4$,
+\begin{equation}
+\label{eq:RS-h}
+ R_S(x x^\top + y y^\top) = \ip{x}{x}\, S(y,y) + \ip{y}{y}\, S(x,x) - 2 \ip{x}{y}\, S(x,y),
+ \qquad S(x,y) := x^\top S y .
+\end{equation}
+
+\begin{lemma}[Decomposition of the quadratic minor forms]
+\label{lem:decomposition}
+\begin{enumerate}[label=\textup{(\roman*)}]
+\item $\mathcal{P}_2 = \{ W_M \} \oplus \{ \Wt_A \} \oplus \{ R_S \}$, of
+dimensions $5 + 5 + 10 = 20$, where $M$ and $A$ range over binary quartics
+and $S$ over $\Sym_4(\C)$.
+\item For $Q = W_M + \Wt_A + R_S$ and $h(x,y) = Q(x x^\top + y y^\top)$,
+\begin{equation}
+\label{eq:alpha-beta}
+ h(a \otimes b', a \otimes c') = (b' \cdot c')^2\, A(a),
+ \qquad
+ h(a \otimes c', b \otimes c') = (a \cdot b)^2\, M(c') .
+\end{equation}
+\item If $F \in \mathcal{P}$ has linear part $\tr(G_0 U)$ and quadratic part
+$Q$, then its transform under the shear $U \mapsto U(1 + SU)^{-1}$
+in~\eqref{eq:moves} has linear part $\tr(G_0 U)$ and quadratic part
+$Q + R_S$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(ii) By~\eqref{eq:WM-h}, $W_M$ contributes $(a \cdot a)^2 (\cdots) = 0$ on an
+$\alpha$-pair and $(a \cdot b)^2 M(c')$ on a $\beta$-pair; exchanging the
+roles of the two spinor indices, $\Wt_A$ contributes $(b' \cdot c')^2 A(a)$
+on an $\alpha$-pair and $0$ on a $\beta$-pair. By~\eqref{eq:RS-h}, $R_S$
+contributes $-2\ip{x}{y} S(x,y) = 0$ on any orthogonal null pair.
+
+(i) Suppose $W_M + \Wt_A + R_S = 0$. By (ii), $A = 0$ and $M = 0$, so
+$R_S = 0$, and~\eqref{eq:RS-h} gives $\ip{x}{y}\, S(x,y) = 0$ for all null
+$x, y$. Thus $S(x,y) = 0$ on the dense set of null pairs with
+$\ip{x}{y} \neq 0$, hence on all null pairs, and $S = 0$ because null
+vectors span $\C^4$. The sum is therefore direct and of dimension $20$, which
+is the upper bound for $\dim \mathcal{P}_2$ found in the proof of
+Lemma~\ref{lem:plucker}.
+
+(iii) We have $U(1 + SU)^{-1} = U - USU + O(U^3)$ and
+$\det(1 + SU) = 1 + \tr(SU) + O(U^2)$, so the transform of
+$\tr(G_0 U) + Q(U) + O(U^3)$ is
+$\tr(G_0 U) + \tr(G_0 U)\tr(SU) - \tr(G_0 USU) + Q(U) + O(U^3)$.
+\end{proof}
+
+In representation-theoretic terms, $\mathcal{P}_2$ is the module of
+algebraic curvature tensors on $\C^4$, and Lemma~\ref{lem:decomposition} is
+its decomposition under $\SO(G_0) = (\SL(S) \times \SL(S'))/\{\pm 1\}$ into
+the two half-Weyl modules $S^4 S'^*$ and $S^4 S^*$ and the Ricci module
+$S^2 S^* \otimes S^2 S'^* \oplus \C$; the new point is that the Ricci part
+is exactly the part generated by shears.
+
+\begin{definition}[Spinor frames and half-Weyl quartics]
+\label{def:frame}
+Let $U \in X^{\nd}$. A \emph{spinor frame} at $U$ is a matrix
+$g \in \GL_4(\C)$ with $G(U) = g^\top G_0\, g$. The transformed form
+$F^g(V) := F(U + g^{-1} V g^{-\top})$ (a translation followed by a
+congruence) has linear part $\tr(G_0 V)$, the null vectors of $G(U)$ are the
+vectors $g^{-1}(a \otimes a')$, and $h_U(g^{-1} x, g^{-1} y)$ is the
+function $h$ of $F^g$ at $V = 0$. The \emph{half-Weyl quartics of $X$ at
+$U$ in the frame $g$} are the quartics $(A_U, M_U)$ in the decomposition
+$W_{M_U} + \Wt_{A_U} + R_S$ of the quadratic part of $F^g$; equivalently,
+by~\eqref{eq:alpha-beta},
+\begin{equation}
+\label{eq:quartics-at-U}
+\begin{aligned}
+ h_U\big(g^{-1}(a \otimes b'),\, g^{-1}(a \otimes c')\big) &= (b' \cdot c')^2 A_U(a), \\
+ h_U\big(g^{-1}(a \otimes c'),\, g^{-1}(b \otimes c')\big) &= (a \cdot b)^2 M_U(c').
+\end{aligned}
+\end{equation}
+\end{definition}
+
+Two spinor frames differ by an element of the orthogonal group of $G_0$,
+which is generated by $\SL(S) \times \SL(S')$ and the \emph{chirality swap}
+$\tau$, the permutation matrix exchanging the second and third coordinates
+(it satisfies $\tau^\top G_0 \tau = G_0$ and exchanges the roles of $S$ and
+$S'$, so that $\Wt_A(U) = W_A(\tau^\top U \tau)$). Hence the unordered pair
+of $\GL_2(\C)$-orbits of $(A_U, M_U)$ is independent of the frame and of
+the scaling of $F$.
+
+% =====================================================================
+\section{Second order: half-flatness}
+\label{sec:second}
+
+\begin{proposition}[One half-Weyl quartic vanishes]
+\label{prop:half-flat}
+Let $X$ pass the Gibbons--Tsarev test at $U \in X^{\nd}$, and let
+$(A_U, M_U)$ be its half-Weyl quartics in a spinor frame at $U$. Then
+$A_U = 0$ or $M_U = 0$.
+\end{proposition}
+
+\begin{proof}
+By Lemma~\ref{lem:imported}\textup{(ii)} we may assume $U = 0$, $G = G_0$,
+and the frame $g = 1$. Take an $\alpha$-pair $x = a \otimes b'$,
+$y = a \otimes c'$ and a null vector $z = d \otimes e'$. Then $t = 0$,
+$r = (a \cdot d)(b' \cdot e')$, $s = (a \cdot d)(c' \cdot e')$, and by
+Lemma~\ref{lem:null}\textup{(iv)}
+\[
+ w = s x - r y = (a \cdot d)\, a \otimes \big( (c' \cdot e')\, b' - (b' \cdot e')\, c' \big)
+   = -(a \cdot d)(b' \cdot c')\; a \otimes e' .
+\]
+Thus $(w, z)$ is proportional to the $\beta$-pair
+$(a \otimes e', d \otimes e')$. At $t = 0$ only the first term
+of~\eqref{eq:five-term} survives, and~\eqref{eq:alpha-beta} gives
+\[
+ 0 = P_0(x,y,z) = -\tfrac12\, h(x,y)\, h(w,z)
+   = -\tfrac12\, (b' \cdot c')^4 (a \cdot d)^4\, A_U(a)\, M_U(e')
+\]
+for all $a, d \in S$ and $b', c', e' \in S'$. Hence the polynomial
+$A_U(a)\, M_U(e')$ vanishes identically, and one of the factors is zero.
+\end{proof}
+
+\begin{corollary}[Normal form of the second jet]
+\label{cor:2jet}
+Let $X = \{F = 0\}$ pass the Gibbons--Tsarev test at $p \in X^{\nd}$. Then
+there is $g \in \Sp(8,\C)$ with $g(p) = L_0$ such that, up to a constant
+factor, $g(X)$ is given by
+\begin{equation}
+\label{eq:2jet-normal}
+ F(U) = \tr(G_0 U) + W_M(U) + C(U) + c_4 \det U,
+ \qquad C \in \mathcal{P}_3,\ c_4 \in \C,
+\end{equation}
+for some binary quartic $M$.
+\end{corollary}
+
+\begin{proof}
+Translate $p$ to $U = 0$ and apply the congruence by a spinor frame, so that
+$F = \tr(G_0 U) + W_M + \Wt_A + R_S + \dots$. By
+Proposition~\ref{prop:half-flat}, $A = 0$ or $M = 0$; in the second case
+apply the congruence by $\tau$, which exchanges $W$ and $\Wt$. Finally the
+shear with parameter $-S$ removes $R_S$ by
+Lemma~\ref{lem:decomposition}\textup{(iii)}.
+\end{proof}
+
+% =====================================================================
+\section{Third order: the invariant \texorpdfstring{$I$}{I}}
+\label{sec:third}
+
+\begin{lemma}[A quadratic identity for binary quartics]
+\label{lem:star}
+Let $M$ be a binary quartic and $a', b', c' \in \C^2$. Put
+$t' = a' \cdot b'$, $r' = a' \cdot c'$, $s' = b' \cdot c'$. Then
+\begin{equation}
+\label{eq:star}
+\begin{aligned}
+ & -\tfrac12\, t' \big[ M(a',a',b',b')\, M(c',c',c',c') + M(a',a',c',c')\, M(b',b',c',c') \big] \\
+ & \quad - s'\, M(a',a',c',c')\, M(a',b',b',c') + r'\, M(b',b',c',c')\, M(a',a',b',c')
+ \;=\; -\tfrac12\, I(M)\, t'\, r'^2 s'^2 .
+\end{aligned}
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Both sides are polynomial, so we may assume $t' \neq 0$. Write
+$\mu_k := M(a', \dots, a', b', \dots, b')$ with $k$ entries equal to $b'$;
+these are the coefficients of $M$ in the basis $(a', b')$, and since $I$ is
+an invariant of weight four,
+$\mu_0 \mu_4 - 4 \mu_1 \mu_3 + 3 \mu_2^2 = t'^4\, I(M)$. Write
+$c' = \xi a' + \eta b'$; then $r' = \eta t'$ and $s' = -\xi t'$, and
+\begin{align*}
+ M(c',c',c',c') &= \mu_0 \xi^4 + 4 \mu_1 \xi^3 \eta + 6 \mu_2 \xi^2 \eta^2 + 4 \mu_3 \xi \eta^3 + \mu_4 \eta^4, \\
+ M(a',a',c',c') &= \mu_0 \xi^2 + 2 \mu_1 \xi\eta + \mu_2 \eta^2, &
+ M(a',b',b',c') &= \mu_2 \xi + \mu_3 \eta, \\
+ M(b',b',c',c') &= \mu_2 \xi^2 + 2 \mu_3 \xi\eta + \mu_4 \eta^2, &
+ M(a',a',b',c') &= \mu_1 \xi + \mu_2 \eta .
+\end{align*}
+The left-hand side of~\eqref{eq:star} is therefore $t'$ times
+\begin{align*}
+ & -\tfrac12 \big[ \mu_2\, M(c',c',c',c') + M(a',a',c',c')\, M(b',b',c',c') \big] \\
+ & \quad + \xi\, M(a',a',c',c') (\mu_2 \xi + \mu_3 \eta) + \eta\, M(b',b',c',c') (\mu_1 \xi + \mu_2 \eta) ,
+\end{align*}
+a binary quartic in $(\xi, \eta)$ whose coefficients are
+\begin{align*}
+ \xi^4 &: \ -\tfrac12 (\mu_0\mu_2 + \mu_0\mu_2) + \mu_0 \mu_2 = 0, \\
+ \xi^3 \eta &: \ -\tfrac12 (4\mu_1\mu_2 + 2\mu_0\mu_3 + 2\mu_1\mu_2) + (\mu_0\mu_3 + 2\mu_1\mu_2) + \mu_1\mu_2 = 0, \\
+ \xi^2 \eta^2 &: \ -\tfrac12 (6\mu_2^2 + \mu_0\mu_4 + 4\mu_1\mu_3 + \mu_2^2) + (2\mu_1\mu_3 + \mu_2^2) + (\mu_2^2 + 2\mu_1\mu_3)
+   = -\tfrac12 (\mu_0\mu_4 - 4\mu_1\mu_3 + 3\mu_2^2), \\
+ \xi \eta^3 &: \ -\tfrac12 (4\mu_2\mu_3 + 2\mu_1\mu_4 + 2\mu_2\mu_3) + \mu_2\mu_3 + (2\mu_2\mu_3 + \mu_1\mu_4) = 0, \\
+ \eta^4 &: \ -\tfrac12 (\mu_2\mu_4 + \mu_2\mu_4) + \mu_2\mu_4 = 0 .
+\end{align*}
+Hence the left-hand side equals
+$-\tfrac12\, t' \cdot t'^4 I(M) \cdot \xi^2 \eta^2 = -\tfrac12\, I(M)\, t'\, r'^2 s'^2$.
+\end{proof}
+
+\begin{proposition}[The cubic part]
+\label{prop:cubic}
+Let $F$ be as in~\eqref{eq:2jet-normal}. For null vectors
+$x = a \otimes a'$, $y = b \otimes b'$, $z = c \otimes c'$,
+\begin{equation}
+\label{eq:P-factor}
+ P_0(x,y,z) = -\, t r s\, \Big( \mathcal{T}(x x^\top, y y^\top, z z^\top) + \tfrac12\, I(M)\, t r s \Big) .
+\end{equation}
+Consequently $X$ passes the Gibbons--Tsarev test at $U = 0$ if and only if
+\begin{equation}
+\label{eq:cubic}
+ C(U) = -\tfrac14\, I(M)\, e_3(G_0 U) .
+\end{equation}
+The same holds with $W_M$ replaced by $\Wt_A$ and $I(M)$ by $I(A)$.
+\end{proposition}
+
+\begin{proof}
+\textbf{Step~1 (the four quadratic terms).} Write $t = \tau t'$,
+$r = \rho r'$, $s = \sigma s'$ with $\tau = a \cdot b$, $\rho = a \cdot c$,
+$\sigma = b \cdot c$ and $t', r', s'$ as in Lemma~\ref{lem:star}.
+By~\eqref{eq:WM-h},
+$h(x,y) = \tau^2 M(a',a',b',b')$, $h(x,z) = \rho^2 M(a',a',c',c')$,
+$h(y,z) = \sigma^2 M(b',b',c',c')$,
+$H(x \odot z, y y^\top) = -\tau\sigma\, M(a',b',b',c')$, and
+$H(x x^\top, y \odot z) = \tau\rho\, M(a',a',b',c')$. Moreover
+\begin{align*}
+ h(w,z) &= s^2 h(x,z) - 2 r s\, H(x \odot y, z z^\top) + r^2 h(y,z) \\
+ &= \rho^2 \sigma^2\, M(s' a' - r' b',\, s' a' - r' b',\, c',\, c')
+ = \rho^2 \sigma^2\, t'^2\, M(c',c',c',c'),
+\end{align*}
+because $s' a' - r' b' = -t' c'$ by Lemma~\ref{lem:null}\textup{(iv)}.
+Substituting into~\eqref{eq:five-term}, every term other than the one
+containing $\mathcal{T}$ acquires the common factor
+$\tau^2 \rho^2 \sigma^2\, t'$, and the cofactor is precisely the left-hand
+side of~\eqref{eq:star}. By Lemma~\ref{lem:star},
+\[
+ P_0 = - t r s\, \mathcal{T} - \tfrac12\, I(M)\, \tau^2 \rho^2 \sigma^2\, t'^2 r'^2 s'^2
+     = - t r s\, \mathcal{T} - \tfrac12\, I(M)\, t^2 r^2 s^2 ,
+\]
+which is~\eqref{eq:P-factor}.
+
+\textbf{Step~2 (the cubic form is determined).} By~\eqref{eq:P-factor} the
+test holds at $0$ if and only if
+$\mathcal{T}(x x^\top, y y^\top, z z^\top) = -\tfrac12 I(M)\, t r s$ on all
+null triples (first where $t r s \neq 0$, then everywhere by continuity). By
+Lemma~\ref{lem:cauchy-binet}\textup{(ii)}, for a null triple
+\[
+ e_3\big(G_0 (x x^\top + y y^\top + z z^\top)\big) = \det \begin{pmatrix} 0 & t & r \\ t & 0 & s \\ r & s & 0 \end{pmatrix} = 2\, t r s ,
+\]
+so by Lemma~\ref{lem:cauchy-binet}\textup{(iii)} the form
+$C_0 := C + \tfrac14 I(M)\, e_3(G_0 U) \in \mathcal{P}_3$ satisfies the test
+if and only if $C_0(x x^\top + y y^\top + z z^\top) = 0$ for all null
+triples. By Lemma~\ref{lem:cauchy-binet}\textup{(i)},
+$C_0(x x^\top + y y^\top + z z^\top) = \widehat{C}_0(x \wedge y \wedge z)$,
+where $\widehat{C}_0$ is the quadratic form on $\Lambda^3 \C^4$ with the
+same coefficients as $C_0$ (the coordinates of $x \wedge y \wedge z$ being
+the $3 \times 3$ minors of $(x\ y\ z)$). Every element of
+$\Lambda^3 \C^4$ is decomposable, and by Lemma~\ref{lem:null}\textup{(v)} it
+is a multiple of $x \wedge y \wedge z$ with $x, y, z$ null. Hence
+$\widehat{C}_0 = 0$, that is $C_0 = 0$.
+
+The last assertion follows by applying the congruence $\tau$, which fixes
+$e_3(G_0 U)$.
+\end{proof}
+
+% =====================================================================
+\section{Fourth order: the invariant \texorpdfstring{$J$}{J}}
+\label{sec:fourth}
+
+After Proposition~\ref{prop:cubic} the only remaining unknown is the
+coefficient $c_4$ of $\det U$. It is determined by the second-order
+condition at the points of $X$ lying on the cone of rank-two matrices
+supported on an $\alpha$-plane.
+
+\subsection{The operator \texorpdfstring{$\Mhat$}{M-hat}}
+
+On $\Sym_2(\C)$ (which is $S^2 S'$) consider the invariant inner product
+\[
+ \ip{\kappa}{\lambda} := \kappa_{00} \lambda_{11} + \kappa_{11} \lambda_{00} - 2 \kappa_{01} \lambda_{01},
+ \qquad \ip{\kappa}{\kappa} = 2 \det \kappa, \qquad \ip{e e^\top}{f f^\top} = (e \cdot f)^2 .
+\]
+For a binary quartic $M$ and $\kappa \in \Sym_2(\C)$ let
+$m_\kappa \in \Sym_2(\C)$ be the matrix with entries
+$(m_\kappa)_{A'B'} := \sum M_{A'B'C'D'} \kappa_{C'D'}$, so that
+$M(\kappa, \lambda) = \tr(m_\kappa \lambda)$ and
+$e^\top m_\kappa\, e = M(e e^\top, \kappa)$, and put
+$\Mhat \kappa := \adj(m_\kappa)$.
+
+\begin{lemma}[Cayley--Hamilton for $\Mhat$]
+\label{lem:Mhat}
+The operator $\Mhat$ is self-adjoint for $\ip{\cdot}{\cdot}$, satisfies
+$M(\kappa, \lambda) = \ip{\kappa}{\Mhat \lambda}$, and has
+\[
+ \tr \Mhat = 0, \qquad \tr \Mhat^2 = 2 I(M), \qquad \det \Mhat = 2 J(M),
+ \qquad\text{hence}\qquad \Mhat^3 = I(M)\, \Mhat + 2 J(M) .
+\]
+\end{lemma}
+
+\begin{proof}
+For symmetric $2 \times 2$ matrices,
+$\ip{\adj \mu}{\lambda} = \mu_{11}\lambda_{11} + \mu_{00}\lambda_{00} + 2 \mu_{01}\lambda_{01} = \tr(\mu\lambda)$,
+so $\ip{\Mhat\kappa}{\lambda} = \tr(m_\kappa \lambda) = M(\kappa,\lambda)$,
+which is symmetric in $\kappa$ and $\lambda$. In the coordinates
+$(\kappa_{00}, \kappa_{01}, \kappa_{11})$,
+\[
+ \Mhat = \begin{pmatrix} m_2 & 2 m_3 & m_4 \\ -m_1 & -2 m_2 & -m_3 \\ m_0 & 2 m_1 & m_2 \end{pmatrix},
+\]
+so $\tr \Mhat = 0$,
+$\tr \Mhat^2 = 6 m_2^2 - 8 m_1 m_3 + 2 m_0 m_4 = 2 I(M)$, and, taking out the
+factors $2$ and $-1$ and exchanging the first and third rows,
+$\det \Mhat = 2 J(M)$. The characteristic polynomial of a trace-free
+$3 \times 3$ matrix is $\lambda^3 - \tfrac12 (\tr \Mhat^2) \lambda - \det \Mhat$,
+and the last identity is the Cayley--Hamilton theorem.
+\end{proof}
+
+\subsection{The cone points}
+
+For $\kappa \in \Sym_2(\C)$ let
+\begin{equation}
+\label{eq:cone-point}
+ U_\kappa := \begin{pmatrix} \kappa & 0 \\ 0 & 0 \end{pmatrix} \in \Sym_4(\C),
+ \qquad
+ N_\kappa := \tfrac12\, \epsilon\, m_\kappa, \quad \epsilon := \begin{pmatrix} 0 & 1 \\ -1 & 0 \end{pmatrix},
+ \qquad
+ g_\kappa := \begin{pmatrix} 1 & N_\kappa \\ 0 & 1 \end{pmatrix}.
+\end{equation}
+If $\kappa = e e^\top + f f^\top$ (every complex symmetric $2 \times 2$
+matrix has this form), then
+$U_\kappa = x_1 x_1^\top + x_2 x_2^\top$ with $x_1 = o \otimes e$,
+$x_2 = o \otimes f$, $o := (1,0)$: the points $U_\kappa$ are the matrices
+supported on the $\alpha$-plane $o \otimes S'$. Note that
+$p^\top \epsilon\, q = p \cdot q$, that $\epsilon N_\kappa = -\tfrac12 m_\kappa$,
+and that $N_\kappa \epsilon = -\tfrac12 \adj(m_\kappa) = -\tfrac12 \Mhat\kappa$.
+
+\begin{proposition}[Second jet at the cone points]
+\label{prop:cone}
+Let $F = \tr(G_0 U) + W_M(U) - \tfrac14 I(M)\, e_3(G_0 U) + c_4 \det U$ and
+$X = \{F = 0\}$. For every $\kappa \in \Sym_2(\C)$:
+\begin{enumerate}[label=\textup{(\roman*)}]
+\item $U_\kappa \in X^{\nd}$, and $g_\kappa$ is a spinor frame at
+$U_\kappa$;
+\item the half-Weyl quartics of $X$ at $U_\kappa$ in the frame $g_\kappa$
+are
+\begin{equation}
+\label{eq:cone-quartics}
+ A_{U_\kappa}(a) = \big( c_4 + J(M) \big) \det \kappa \cdot a_1^4 ,
+ \qquad
+ M_{U_\kappa} = M .
+\end{equation}
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+\textbf{Step~1 (the symbol).} $F(U_\kappa) = 0$ since
+$\tr(G_0 U_\kappa) = 0$, $W_M(U_\kappa) = M(\kappa, 0) - 0 = 0$, and $e_3$
+and $\det$ vanish on matrices of rank at most two. By~\eqref{eq:WM} the
+differential of $W_M$ at $U_\kappa$ is $V \mapsto M(\kappa, R_V)
+= \tr(m_\kappa R_V)$, where $R_V$ is the lower right block of $V$. The
+differential of $\det$ vanishes at $U_\kappa$, and so does that of
+$e_3(G_0 U)$: by Lemma~\ref{lem:cauchy-binet}\textup{(ii)} the coefficient of
+$\nu$ in $e_3(G_0(x_1 x_1^\top + x_2 x_2^\top + \nu z z^\top))$ is
+$\det \Gram(x_1, x_2, z)$, which is zero because $x_1, x_2$ are null and
+mutually orthogonal. Hence
+\[
+ G(U_\kappa) = G_0 + \begin{pmatrix} 0 & 0 \\ 0 & m_\kappa \end{pmatrix} = g_\kappa^\top G_0\, g_\kappa ,
+\]
+the second equality because
+$G_0 = \begin{pmatrix} 0 & \epsilon \\ -\epsilon & 0 \end{pmatrix}$ in
+blocks and
+$-\epsilon N_\kappa - (\epsilon N_\kappa)^\top = m_\kappa$. In particular
+$\det G(U_\kappa) = 1$.
+
+\textbf{Step~2 (null vectors).} The null vectors at $U_\kappa$ are
+\[
+ g_\kappa^{-1}(a \otimes b') = \begin{pmatrix} a_0 b' - a_1 N_\kappa b' \\ a_1 b' \end{pmatrix}
+  = a \otimes b' - a_1\, o \otimes N_\kappa b' .
+\]
+By Lemma~\ref{lem:cauchy-binet}\textup{(iii)}, for two such vectors
+$y_1, y_2$ the number $h_{U_\kappa}(y_1, y_2)$ is the coefficient of
+$\lambda\mu$ in
+$F(x_1 x_1^\top + x_2 x_2^\top + \lambda y_1 y_1^\top + \mu y_2 y_2^\top)$.
+By Lemma~\ref{lem:cauchy-binet}\textup{(i),(ii)} this coefficient is
+\begin{equation}
+\label{eq:three-contrib}
+ h_{U_\kappa}(y_1, y_2) = W_M(y_1 y_1^\top + y_2 y_2^\top)
+   - \tfrac14 I(M) \sum_{i=1,2} \det \Gram(x_i, y_1, y_2)
+   + c_4 \det (x_1\ x_2\ y_1\ y_2)^2 .
+\end{equation}
+
+\textbf{Step~3 ($\alpha$-pairs).} Let $y_i = g_\kappa^{-1}(a \otimes b_i')$,
+$i = 1, 2$, and put $\delta := b_1' \cdot b_2'$.
+
+\emph{First term.} In~\eqref{eq:WM-rank2} we have
+$u_i^0 = a_0 b_i' - a_1 N_\kappa b_i'$ and $u_i^1 = a_1 b_i'$, so
+\[
+ u_1^0 (u_2^1)^\top - u_2^0 (u_1^1)^\top
+ = (a_0 a_1 - a_1^2 N_\kappa)\, (b_1' b_2'^\top - b_2' b_1'^\top)
+ = \delta\, (a_0 a_1 - a_1^2 N_\kappa)\, \epsilon ,
+\]
+whose symmetric part is
+$\nu = -a_1^2 \delta\, N_\kappa \epsilon = \tfrac12 a_1^2 \delta\, \Mhat\kappa$.
+By Lemma~\ref{lem:Mhat},
+\[
+ W_M(y_1 y_1^\top + y_2 y_2^\top) = \tfrac14 a_1^4 \delta^2\, M(\Mhat\kappa, \Mhat\kappa)
+ = \tfrac14 a_1^4 \delta^2\, \ip{\kappa}{\Mhat^3 \kappa} .
+\]
+
+\emph{Second term.} Let $x = o \otimes e$. By
+Lemma~\ref{lem:null}\textup{(i)}, using $o \cdot a = a_1$ and
+$b \cdot N_\kappa c = b^\top \epsilon N_\kappa c = -\tfrac12\, b^\top m_\kappa c$,
+\[
+ \ip{x}{y_i} = a_1 (e \cdot b_i'), \qquad
+ \ip{y_i}{y_j} = a_1^2 \big( b_i' \cdot N_\kappa b_j' + b_j' \cdot N_\kappa b_i' \big) = -a_1^2\, b_i'^\top m_\kappa\, b_j' .
+\]
+For a null vector $x$ the Gram determinant is
+\[
+ \det \Gram(x, y_1, y_2) = -\ip{x}{y_1}^2 \ip{y_2}{y_2}
+ + 2 \ip{x}{y_1}\ip{x}{y_2}\ip{y_1}{y_2} - \ip{x}{y_2}^2 \ip{y_1}{y_1} ,
+\]
+which here equals $a_1^4\, v^\top m_\kappa v$ with
+$v = (e \cdot b_1')\, b_2' - (e \cdot b_2')\, b_1' = -\delta\, e$
+(Lemma~\ref{lem:null}\textup{(iv)}). Hence
+$\det \Gram(x, y_1, y_2) = a_1^4 \delta^2\, e^\top m_\kappa e$, and summing
+over $x_1 = o \otimes e$ and $x_2 = o \otimes f$,
+\[
+ \sum_{i=1,2} \det \Gram(x_i, y_1, y_2) = a_1^4 \delta^2\, M(e e^\top + f f^\top, \kappa)
+ = a_1^4 \delta^2\, \ip{\kappa}{\Mhat \kappa} .
+\]
+
+\emph{Third term.} The matrix $(x_1\ x_2\ y_1\ y_2)$ is block upper
+triangular with diagonal blocks $(e\ f)$ and $a_1 (b_1'\ b_2')$, so
+$\det (x_1\ x_2\ y_1\ y_2)^2 = (e \cdot f)^2 a_1^4 \delta^2 = a_1^4 \delta^2 \det \kappa$.
+
+\emph{Sum.} By~\eqref{eq:three-contrib} and Lemma~\ref{lem:Mhat},
+\[
+ h_{U_\kappa}(y_1, y_2) = a_1^4 \delta^2 \Big( \tfrac14 \ip{\kappa}{(\Mhat^3 - I(M) \Mhat) \kappa} + c_4 \det \kappa \Big)
+ = a_1^4 \delta^2 \big( J(M) + c_4 \big) \det \kappa ,
+\]
+since $\Mhat^3 - I \Mhat = 2J$ and $\ip{\kappa}{\kappa} = 2 \det \kappa$.
+Comparing with~\eqref{eq:quartics-at-U} gives the first formula
+in~\eqref{eq:cone-quartics}.
+
+\textbf{Step~4 ($\beta$-pairs).} Let
+$y_1 = g_\kappa^{-1}(a \otimes b')$ and $y_2 = g_\kappa^{-1}(\tilde a \otimes b')$.
+Now $u_1^0 (u_2^1)^\top - u_2^0 (u_1^1)^\top = (a_0 \tilde a_1 - a_1 \tilde a_0)\, b' b'^\top$,
+because the terms containing $N_\kappa$ cancel, so the first term
+of~\eqref{eq:three-contrib} is $(a \cdot \tilde a)^2 M(b')$. For
+$x = o \otimes e$ we find $\ip{x}{y_1} = a_1 (e \cdot b')$,
+$\ip{x}{y_2} = \tilde a_1 (e \cdot b')$, and
+$\ip{y_1}{y_1}, \ip{y_1}{y_2}, \ip{y_2}{y_2} = -\mu\,(a_1^2,\ a_1 \tilde a_1,\ \tilde a_1^2)$
+with $\mu = b'^\top m_\kappa b'$, so the Gram determinant is
+$\mu (e \cdot b')^2 (a_1^2 \tilde a_1^2 - 2 a_1^2 \tilde a_1^2 + a_1^2 \tilde a_1^2) = 0$.
+Finally $\det(x_1\ x_2\ y_1\ y_2) = (e \cdot f) \det(a_1 b'\ \ \tilde a_1 b') = 0$.
+Hence $h_{U_\kappa}(y_1, y_2) = (a \cdot \tilde a)^2 M(b')$, which is the
+second formula in~\eqref{eq:cone-quartics}.
+\end{proof}
+
+\begin{corollary}[The quartic part]
+\label{cor:quartic}
+Let $F$ be as in Proposition~\ref{prop:cone}. If $X$ passes the
+Gibbons--Tsarev test at the points $U_\kappa$ with $\det \kappa \neq 0$
+(to second order if $M \neq 0$, and to third order if $M = 0$), then
+$c_4 = -J(M)$.
+\end{corollary}
+
+\begin{proof}
+If $M \neq 0$, Proposition~\ref{prop:half-flat} at $U_\kappa$
+and~\eqref{eq:cone-quartics} give $(c_4 + J(M)) \det\kappa = 0$.
+
+If $M = 0$, then $F = \tr(G_0 U) + c_4 \det U$, $g_\kappa = 1$, and
+\[
+ F(U_\kappa + V) = \tr(G_0 V) + c_4 \det \kappa \cdot (v_{33} v_{44} - v_{34}^2) + c_4 \tr\big( \adj(V)\, U_\kappa \big) + c_4 \det V .
+\]
+The quadratic part is $\Wt_A$ with $A(a) = c_4 \det\kappa \cdot a_1^4$ (in
+accordance with~\eqref{eq:cone-quartics}), a pure half-Weyl form with
+$I(A) = 0$. By Proposition~\ref{prop:cubic} the cubic part must vanish. But
+$\tr(\adj(V)\, U_\kappa)$ is a nonzero combination of the $3 \times 3$
+minors of $V$, so $c_4 = 0 = -J(M)$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:normal-form}]
+By Corollary~\ref{cor:2jet} we may assume $p = L_0$ and that $F$ has the
+form~\eqref{eq:2jet-normal}; this is statement~(i). Statement~(ii) is
+Proposition~\ref{prop:cubic}, and statement~(iii) is
+Corollary~\ref{cor:quartic}, since the points $U_\kappa$ with $\kappa$
+small are nondegenerate points of $X$ near $p$.
+\end{proof}
+
+\begin{remark}[The conformal quartic]
+\label{rem:conformal-quartic}
+Restricting $F_M$ to the line $U = \lambda G_0$ gives
+$q(\lambda) := F_M(\lambda G_0) = 4\lambda - I(M) \lambda^3 - J(M) \lambda^4$,
+because $W_M(G_0) = 0$, $e_3(\lambda\cdot 1) = 4\lambda^3$, and
+$\det(\lambda G_0) = \lambda^4$. Viewed as a binary quartic with
+coefficients $(q_0, \dots, q_4) = (0, 1, 0, -\tfrac14 I, -J)$
+in the normalisation~\eqref{eq:quartic}, it satisfies
+$I(q) = I(M)$ and $J(q) = J(M)$. Thus the third- and fourth-order
+conditions say that the quartic obtained by restricting $F$ to the
+conformal line through $p$ has the same invariants as the half-Weyl
+quartic of the second jet.
+\end{remark}
+
+% =====================================================================
+\section{Homogeneity and the quartic invariant}
+\label{sec:homogeneity}
+
+\subsection{The isotropy group}
+
+The conformal group of $G_0$ is
+$\{A \in \GL_4(\C) : A G_0 A^\top \in \C^* G_0\}$; it is generated by the
+scalars, the Kronecker products $A_S \otimes B$ with
+$A_S \in \SL(S)$, $B \in \SL(S')$, and the chirality swap $\tau$.
+
+\begin{proposition}[Isotropy at $L_0$]
+\label{prop:isotropy}
+Let $M, M'$ be binary quartics.
+\begin{enumerate}[label=\textup{(\roman*)}]
+\item For $A = c\, (A_S \otimes B)$ with $c \in \C^*$, $A_S \in \SL(S)$,
+$B \in \SL(S')$,
+\[
+ F_M(A^\top U A) = c^2\, F_{M''}(U), \qquad M'' := c^2\, M \circ B^\top .
+\]
+In particular $X_M$ and $X_{M''}$ are $\Sp(8,\C)$-equivalent, and
+$\SL(S)$ acts on every $X_M$ by the congruences $A_S \otimes 1$.
+\item Conversely, let $g \in \Sp(8,\C)$ fix $L_0$ and map $X_M$ to $X_{M'}$.
+Then $g$ is a congruence by an element $A$ of the conformal group of $G_0$,
+with no shear part, and $M' \in \GL_2(\C) \cdot M$. If $M \neq 0$, then $A$
+is of the form in \textup{(i)}.
+\item The isotropy group $\Stab(X_M) \cap \Stab(L_0)$ has dimension
+$3 + \dim \Stab_{\GL_2(\C)}(M)$.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+(i) Since $G_0 = \epsilon \otimes \epsilon$ and
+$A_S \epsilon A_S^\top = \epsilon$, we have $A G_0 A^\top = c^2 G_0$, hence
+$e_k(G_0 A^\top U A) = e_k(A G_0 A^\top U) = c^{2k} e_k(G_0 U)$. A quadratic
+form on $\Sym_4(\C)$ is determined by its values on matrices of rank at most
+two, and for $U = u_1 u_1^\top + u_2 u_2^\top$ the matrix $\nu$
+of~\eqref{eq:WM-rank2} is replaced by $c^2 B^\top \nu B$ when $u_i$ is
+replaced by $A^\top u_i$ (the factor $\det A_S = 1$ appears because the
+expression defining $\nu$ is alternating in the first spinor index). Hence
+$W_M(A^\top U A) = c^4\, W_{M \circ B^\top}(U)$. Since $I(M'') = c^4 I(M)$
+and $J(M'') = c^6 J(M)$,
+\[
+ F_M(A^\top U A) = c^2 \tr(G_0 U) + c^4 W_{M \circ B^\top}(U) - \tfrac14 c^6 I(M)\, e_3(G_0 U) - c^8 J(M) \det U = c^2 F_{M''}(U).
+\]
+
+(ii) By the description of the stabiliser of $L_0$ after~\eqref{eq:moves},
+there are $A \in \GL_4(\C)$, $S \in \Sym_4(\C)$, and $\lambda \neq 0$ such
+that $\lambda F_M$ is the shear transform, with parameter $S$, of
+$\widehat F(V) := F_{M'}(A^\top V A)$. A shear does not change the linear
+part, so $\tr(A G_0 A^\top V) = \lambda \tr(G_0 V)$ and $A$ is conformal. If
+$A = c\,(A_S \otimes B)$, the quadratic part of $\widehat F$ is
+$c^4 W_{M' \circ B^\top}$, and by
+Lemma~\ref{lem:decomposition}\textup{(iii)} that of its shear transform is
+$c^4 W_{M' \circ B^\top} + \lambda R_S$. Comparing with $\lambda W_M$ and
+using the directness of the decomposition in
+Lemma~\ref{lem:decomposition}\textup{(i)}, we get $S = 0$ and
+$M = c^2\, M' \circ B^\top$ (as $\lambda = c^2$). If instead
+$A = c\,(A_S \otimes B)\tau$, the quadratic part of $\widehat F$ is of the
+opposite chirality and the same comparison gives $S = 0$ and $M = M' = 0$.
+
+(iii) By (i) and (ii) the isotropy group consists of the congruences by
+$c\,(A_S \otimes B)$ with $c^2\, M \circ B^\top = M$ (together with their
+products with $\tau$ if $M = 0$). The factor $A_S$ contributes $3$
+dimensions and the pairs $(c, B)$ form the stabiliser of $M$ in $\GL_2(\C)$
+up to a finite group.
+\end{proof}
+
+\subsection{The cone points lie in the orbit}
+
+\begin{proposition}[Symmetries moving the base point]
+\label{prop:cone-orbit}
+Let $M$ be a binary quartic such that $X_M$ is integrable. Then for every
+$\kappa \in \Sym_2(\C)$ there is $g \in \Stab(X_M)$ with
+$g(U_\kappa) = L_0$.
+\end{proposition}
+
+\begin{proof}
+By Proposition~\ref{prop:cone} with $c_4 = -J(M)$, the point $U_\kappa$ is
+nondegenerate, $g_\kappa$ is a spinor frame there, and the half-Weyl
+quartics in this frame are $(0, M)$. Thus the translation by $U_\kappa$
+followed by the congruence of Definition~\ref{def:frame} transforms $F_M$
+into a form $\tr(G_0 V) + W_M(V) + R_S(V) + \dots$, and a shear removes
+$R_S$. The resulting form has the shape~\eqref{eq:2jet-normal} with the
+\emph{same} quartic $M$. Since $X_M$ is integrable, so is its image
+(Lemma~\ref{lem:imported}\textup{(ii)}), and
+Proposition~\ref{prop:cubic} and Corollary~\ref{cor:quartic} show that this
+form is exactly $F_M$. The composite symplectic transformation $g$ maps
+$U_\kappa$ to $L_0$ and $X_M$ to itself.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:homogeneity}]
+(i) Let $p \in X^{\nd}$. By Theorem~\ref{thm:normal-form} we may assume
+$p = L_0$ and $X = X_M$. The group $\Stab(X)$ is an algebraic subgroup of
+$\Sp(8,\C)$, so its orbit $\mathcal{O}$ through $L_0$ is a smooth, locally
+closed subvariety of $X$. By Proposition~\ref{prop:cone-orbit} it contains
+all cone points $U_\kappa = o o^\top \otimes \kappa$, and by
+Proposition~\ref{prop:isotropy}\textup{(i)} it is invariant under the
+congruences by $A_S \otimes 1$, which map $U_\kappa$ to
+$a a^\top \otimes \kappa$ with $a = A_S^\top o$ an arbitrary nonzero
+vector. Hence $\mathcal{O}$ contains the lines
+$\lambda \mapsto \lambda\, a a^\top \otimes \kappa$ through $L_0$, and its
+tangent space at $L_0$ contains all matrices $a a^\top \otimes \kappa$.
+These span $\Sym_2(\C) \otimes \Sym_2(\C) = \ker \tr(G_0\, \cdot\,) = T_{L_0} X$,
+which is $9$-dimensional. Therefore $\dim \mathcal{O} = \dim X$ and
+$\mathcal{O}$ is open in $X$.
+
+Thus the $\Stab(X)$-orbit of every point of $X^{\nd}$ is a nonempty open
+subset of $X$. Since $X$ is irreducible~\cite[Lemma~2.2(i)]{Jos26}, any two
+nonempty open subsets intersect, so $X^{\nd}$ is a single orbit.
+
+(ii) Suppose $g_i(p_i) = L_0$ and $g_i(X) = X_{M_i}$ for $i = 1, 2$. By (i)
+there is $k \in \Stab(X)$ with $k(p_1) = p_2$; then $g_2 k g_1^{-1}$ fixes
+$L_0$ and maps $X_{M_1}$ to $X_{M_2}$, so
+$M_2 \in \GL_2(\C) \cdot M_1$ by
+Proposition~\ref{prop:isotropy}\textup{(ii)}. The same argument applied to
+two equivalent hypersurfaces shows that equivalent integrable hypersurfaces
+have the same quartic invariant, and the converse is
+Proposition~\ref{prop:isotropy}\textup{(i)}.
+
+(iii) $\dim \Stab(X) = \dim X^{\nd} + \dim(\Stab(X) \cap \Stab(L_0))
+= 9 + 3 + \dim \Stab_{\GL_2(\C)}(M)$ by (i) and
+Proposition~\ref{prop:isotropy}\textup{(iii)}. The group $\GL_2(\C)$ has
+dimension $4$ and its orbits through quartics of types $N$, $III$, $D$,
+$II$, $I$ have dimensions $2, 3, 3, 4, 4$ (the varieties of quartics
+$\ell^4$, $\ell^3 \ell'$, $\ell^2 \ell'^2$, $\ell^2 \ell' \ell''$, and a
+level set of $I^3/J^2$), so the stabilisers have dimensions
+$2, 1, 1, 0, 0$, and $4$ for $M = 0$.
+\end{proof}
+
+% =====================================================================
+\section{The six Doubrov--Ferapontov normal forms}
+\label{sec:df}
+
+\subsection{Explicit normal forms}
+
+Table~\ref{tab:normal-forms} lists $F_M$ for the representatives of
+Table~\ref{tab:dictionary}, obtained from~\eqref{eq:FM}
+and~\eqref{eq:WM-explicit}. Here $U^{ij}$ denotes the $(i,j)$ entry of
+$\adj U$ and
+\[
+ \Delta_2 := u_{11} u_{44} + 4 u_{12} u_{34} + u_{22} u_{33} - 2 u_{13} u_{24} - (u_{14} + u_{23})^2 .
+\]
+
+\begin{table}[t]
+\centering
+\renewcommand{\arraystretch}{1.3}
+\begin{tabular}{@{}cl@{}}
+\toprule
+Type & normal form $F_M(U) = 0$ \\
+\midrule
+$O$   & $u_{14} - u_{23} = 0$ \\
+$N$   & $2(u_{14} - u_{23}) + u_{11} u_{33} - u_{13}^2 = 0$ \\
+$III$ & $u_{14} - u_{23} + u_{11} u_{34} + u_{12} u_{33} - u_{13}(u_{14} + u_{23}) = 0$ \\
+$D$   & $2(u_{14} - u_{23}) + \Delta_2 - \tfrac32 (U^{14} - U^{23}) + \det U = 0$ \\
+$II$  & $2(u_{14} - u_{23}) + u_{11} u_{33} - u_{13}^2 + \Delta_2 - \tfrac32 (U^{14} - U^{23}) + \det U = 0$ \\
+$I$   & $2(u_{14} - u_{23}) + u_{11} u_{33} - u_{13}^2 + u_{22} u_{44} - u_{24}^2 + \mu \Delta_2$ \\
+      & \qquad\qquad ${} - \tfrac12 (1 + 3\mu^2)(U^{14} - U^{23}) - \mu (1 - \mu^2) \det U = 0$, \quad $\mu \neq \pm\tfrac13$ \\
+\bottomrule
+\end{tabular}
+\caption{The normal forms $F_M$ for the representative quartics of
+Table~\ref{tab:dictionary}.}
+\label{tab:normal-forms}
+\end{table}
+
+\subsection{The half-Weyl quartics of the six equations}
+
+To identify the equations~\eqref{eq:df-list} it suffices, by
+Theorem~\ref{thm:homogeneity}, to compute their half-Weyl quartics at a
+single nondegenerate point $p$. We use the following device. Let
+$\psi \colon S \otimes S' \to \C^4$ be a linear isomorphism mapping
+decomposable vectors to null vectors of $G(p)$. The only quadratic forms on
+$S \otimes S'$ vanishing on all decomposable vectors are the multiples of
+$\ip{x}{x}$, so $\psi^* G(p)$ is a multiple of $G_0$ and $\psi$ is a
+multiple of $g^{-1}$ for a spinor frame $g$. By~\eqref{eq:quartics-at-U},
+the functions
+$h_p(\psi(a \otimes p'), \psi(a \otimes q'))$ and
+$h_p(\psi(a \otimes p'), \psi(b \otimes p'))$ are
+$(p' \cdot q')^2 A_p(a)$ and $(a \cdot b)^2 M_p(p')$ up to a common nonzero
+factor.
+
+\begin{proposition}[Half-Weyl quartics of the six equations]
+\label{prop:df-quartics}
+For the equations~\eqref{eq:df-list}, the points $p$ and maps $\psi$ of
+Table~\ref{tab:df-quartics} have the stated properties, and the half-Weyl
+quartics at $p$ are as listed there (one of the two quartics vanishes in
+each case). For the general heavenly equation we assume
+$\alpha\beta\gamma \neq 0$.
+\end{proposition}
+
+\begin{table}[t]
+\centering
+\renewcommand{\arraystretch}{1.35}
+\begin{tabular}{@{}llll@{}}
+\toprule
+Equation & point $p$ (other $u_{ij} = 0$) & $\psi$ & nonzero quartic \\
+\midrule
+second heavenly   & $0$ & $\psi_0$ & $A = a_0^4$ \\
+modified heavenly & $u_{14} = 1$ & $\psi_0$ & $M = -p_0^3 p_1$ \\
+first heavenly    & $u_{13} = u_{24} = 1$ & $\psi_0$ & $A = a_0^2 a_1^2$ \\
+Husain            & $u_{11} = u_{13} = 1$, $u_{24} = -1$ & $\psi_1$ & $A = -a_0^2 (a_0^2 + a_1^2)$ \\
+general heavenly  & $u_{12} = \beta$, $u_{13} = -\alpha$, $u_{24} = u_{34} = 1$ & $\psi_2$ &
+ $M = \dfrac{p_0 p_1 (p_0 + \alpha p_1)(p_0 - \beta p_1)}{\alpha\beta(\alpha + \beta)}$ \\
+\bottomrule
+\end{tabular}
+
+\smallskip
+\begin{tabular}{@{}l@{}}
+$\psi_0(a \otimes p') = (a_0 p_0,\ a_0 p_1,\ a_1 p_1,\ -a_1 p_0)$, \qquad
+$\psi_1(a \otimes p') = (a_0 p_0,\ a_0 p_1,\ a_1 p_1 + a_0 p_0,\ a_1 p_0 - a_0 p_1)$, \\[2pt]
+$\psi_2(a \otimes p') = \big(a_0 p_0,\ -\gamma^{-1} a_1 (p_1 + \alpha^{-1} p_0),\ -\gamma^{-1} a_1 (p_1 - \beta^{-1} p_0),\ a_0 p_1\big)$, \qquad $\gamma = -\alpha - \beta$.
+\end{tabular}
+\caption{Base points, null-cone parametrisations, and half-Weyl quartics of
+the nonlinear equations~\eqref{eq:df-list}; here $p' = (p_0, p_1)$. The
+linear wave equation has both quartics equal to zero.}
+\label{tab:df-quartics}
+\end{table}
+
+\begin{proof}
+In each case one checks that $F(p) = 0$, reads off the symbol
+$\ip{x}{x}_{G(p)} = dF_p(x x^\top)$ and the quadratic part $Q_p$ of
+$V \mapsto F(p + V)$, and evaluates
+$h_p(x, y) = Q_p(x x^\top + y y^\top)$ by
+Lemma~\ref{lem:cauchy-binet}\textup{(i)}, writing
+$[ij] := x_i y_j - x_j y_i$.
+
+\emph{Second, modified, and first heavenly.} The symbol is
+$x_1 x_3 + x_2 x_4$ in all three cases (for the modified heavenly equation
+written as $u_{13} - u_{12} u_{44} + u_{14} u_{24} = 0$), and it vanishes on
+$\psi_0$. For $x = \psi_0(a \otimes p')$, $y = \psi_0(b \otimes q')$ we have
+$[12] = a_0 b_0\, (p' \cdot q')$, $[34] = a_1 b_1\, (p' \cdot q')$,
+$[14] = -p_0 q_0\, (a \cdot b)$, and $[24] = a_1 b_0 p_0 q_1 - a_0 b_1 p_1 q_0$.
+The quadratic parts are $U_{12,12}$, $-U_{14,24}$, and $U_{12,34}$, so
+\[
+ h_p = [12]^2 = a_0^2 b_0^2 (p' \cdot q')^2, \qquad
+ h_p = -[14][24], \qquad
+ h_p = [12][34] = a_0 a_1 b_0 b_1 (p' \cdot q')^2 ,
+\]
+respectively. On $\alpha$-pairs ($b = a$) this gives $A = a_0^4$, $0$, and
+$a_0^2 a_1^2$; on $\beta$-pairs ($q' = p'$) it gives $0$,
+$M = -p_0^3 p_1$ (because then $[24] = -p_0 p_1 (a \cdot b)$), and $0$.
+
+\emph{Husain.} Here
+$F(p + V) = v_{11} + v_{22} - v_{13} + v_{24} + v_{13} v_{24} - v_{14} v_{23}$;
+the symbol $x_1^2 + x_2^2 - x_1 x_3 + x_2 x_4$ vanishes on $\psi_1$, and
+$h_p = [12][34]$ with $[12] = a_0 b_0 (p' \cdot q')$. On $\beta$-pairs
+$[12] = 0$; on $\alpha$-pairs
+$[34] = (a_1 p_1 + a_0 p_0)(a_1 q_0 - a_0 q_1) - (a_1 p_0 - a_0 p_1)(a_1 q_1 + a_0 q_0) = -(a_0^2 + a_1^2)(p' \cdot q')$.
+
+\emph{General heavenly.} $F(p) = \alpha\beta - \alpha\beta = 0$, the symbol
+is $x_1(\alpha x_2 + \beta x_3) + \alpha\beta\, x_4 (x_3 - x_2)$, and on
+$\psi_2$ we have $\alpha x_2 + \beta x_3 = a_1 p_1$ and
+$\alpha\beta (x_3 - x_2) = -a_1 p_0$, so the symbol vanishes. Since
+$\alpha + \beta + \gamma = 0$, $F = \alpha\, U_{13,24} + \beta\, U_{12,34}$
+is its own quadratic part and $h_p = \alpha [13][24] + \beta [12][34]$.
+Substituting $\psi_2$ gives $0$ on $\alpha$-pairs and the stated quartic on
+$\beta$-pairs.
+\end{proof}
+
+The evaluations in the last two cases are elementary but slightly longer
+substitutions; like every formula in this paper they were also confirmed
+symbolically.
+
+\subsection{Proof of Theorem~\ref{thm:six}}
+
+\begin{proof}[Proof of Theorem~\ref{thm:six}]
+\textbf{Step~1 (the six equations).} Each of the
+equations~\eqref{eq:df-list} is integrable by hydrodynamic
+reductions~\cite[Theorem~4 and Section~3.3]{DF10}, hence integrable in the
+sense of Definition~\ref{def:integrable} by
+Lemma~\ref{lem:imported}\textup{(i)}. By
+Theorems~\ref{thm:normal-form} and~\ref{thm:homogeneity} each is equivalent
+to $X_M$, where $M$ is its nonzero half-Weyl quartic at any nondegenerate
+point (or $M = 0$). By Proposition~\ref{prop:df-quartics} these quartics
+are: $0$ for the linear wave equation; $a_0^4$ (type $N$) for the second
+heavenly; $-p_0^3 p_1$ (type $III$) for the modified heavenly;
+$a_0^2 a_1^2$ (type $D$) for the first heavenly;
+$-a_0^2 (a_0^2 + a_1^2)$ (type $II$) for the Husain equation; and a quartic
+with the four distinct roots $(p_0 : p_1) = 0, \infty, -\alpha, \beta$ (type
+$I$) for the general heavenly equation. This is the last column of
+Table~\ref{tab:dictionary}.
+
+\textbf{Step~2 (surjectivity).} The types $O$, $N$, $III$, $D$, $II$ are
+single $\GL_2(\C)$-orbits. A type-$I$ orbit is determined by the projective
+class of the four roots, and every four distinct points of $\PP^1$ can be
+moved to $0, \infty, -\alpha, \beta$ with $\alpha\beta(\alpha + \beta) \neq 0$.
+Hence every binary quartic $M$ lies in the orbit of the quartic of one of
+the six equations, and by Proposition~\ref{prop:isotropy}\textup{(i)} $X_M$
+is equivalent to that equation. In particular every $X_M$ is integrable, and
+the assignment $X \mapsto \GL_2(\C) \cdot M$ is surjective.
+
+\textbf{Step~3 (injectivity and consequences).} Injectivity is
+Theorem~\ref{thm:homogeneity}\textup{(ii)}. The six equations have
+different Petrov types, hence are pairwise inequivalent, and every
+integrable $X$ is equivalent to some $X_M$ and therefore to one of them.
+The cross-ratio of the roots $0, \infty, -\alpha, \beta$ is
+$-\alpha/\beta$, and its six values under permutations of the roots are
+$-\alpha/\beta$, $-\beta/\alpha$, $-\gamma/\beta$, $-\beta/\gamma$,
+$-\alpha/\gamma$, $-\gamma/\alpha$, which are exactly the values obtained
+by permuting $(\alpha, \beta, \gamma)$. Since $-\alpha/\beta$ determines
+$(\alpha : \beta : \gamma)$, two general heavenly equations have
+$\GL_2(\C)$-equivalent quartics if and only if their parameters agree up to
+a permutation.
+\end{proof}
+
+\subsection{An independent confirmation of sufficiency}
+
+The only step above that is not proved from first principles is the
+integrability of the six equations, quoted from~\cite{DF10}. The following
+statement gives an independent verification that every $X_M$ is integrable;
+its proof is a polynomial identity that we have only checked by machine.
+
+\begin{proposition}[Explicit symmetries of $F_M$ (computation)]
+\label{prop:cone-symmetry}
+For $Z = \begin{pmatrix} \alpha & \beta \\ \gamma & -\alpha^\top \end{pmatrix} \in \spalg(8,\C)$
+and $F \in \mathcal{P}$ let
+$(Z \cdot F)(U) := dF_U(\gamma - \alpha^\top U - U\alpha - U\beta U) + (\tr\alpha + \tr(\beta U))\, F(U)$
+be the infinitesimal form of~\eqref{eq:sp-on-forms}. For
+$\kappa \in \Sym_2(\C)$ define $Z_\kappa$ by
+\[
+ \gamma = U_\kappa, \qquad
+ \alpha^\top = \begin{pmatrix} 0 & N_\kappa \\ 0 & 0 \end{pmatrix}, \qquad
+ \beta = \begin{pmatrix} 0 & 0 \\ 0 & \adj(\sigma_\kappa) \end{pmatrix}, \qquad
+ \sigma_\kappa := \tfrac12 \Mhat^2 \kappa - \tfrac14 I(M)\, \kappa .
+\]
+Then $Z_\kappa \cdot F_M = 0$ identically in $U$, $\kappa$, and
+$m_0, \dots, m_4$.
+\end{proposition}
+
+\begin{proof}[Verification]
+Exact symbolic expansion of the polynomial $Z_\kappa \cdot F_M$ in the
+$10 + 3 + 5$ variables $u_{ij}$, $\kappa_{A'B'}$, $m_k$ gives zero. We do
+not know a short hand proof.
+\end{proof}
+
+Granting Proposition~\ref{prop:cone-symmetry}, the one-parameter groups
+generated by the $Z_\kappa$ and the group $\SL(S)$ of
+Proposition~\ref{prop:isotropy}\textup{(i)} preserve $X_M$, and the
+translation parts $\gamma = U_\kappa$ and their $\SL(S)$-conjugates span
+$T_{L_0} X_M$; so $\Stab(X_M) \cdot L_0$ is open in $X_M$ for \emph{every}
+$M$, without assuming integrability. Since $X_M$ passes the
+Gibbons--Tsarev test at $L_0$ by Proposition~\ref{prop:cubic}, it passes it
+on this open orbit (Lemma~\ref{lem:imported}\textup{(ii)}), and hence, the
+test being a closed condition and $X_M$ irreducible, at every nondegenerate
+point. As a further safeguard we evaluated the polynomial $P_U$ with
+$40$-digit arithmetic at random complex points and random null triples of
+$X_M$ (for several $M$) and of the six equations~\eqref{eq:df-list}: the
+relative size of $P_U$ was below $10^{-38}$ in every case, whereas it was
+of order $10^{-2}$ to $1$ for perturbed coefficients of $e_3(G_0 U)$ or
+$\det U$ and for the non-integrable equation $\det U = 1$.
+
+% =====================================================================
+\section{Two further models}
+\label{sec:models}
+
+\subsection{The quadric model and the Doubrov--Ferapontov slice}
+
+Write $\C^8 = S \otimes S' \otimes T$ with $T = \C^2$, using the coordinates
+$w_{AA'0} = x_{AA'}$ and $w_{AA'1} = (G_0\, y)_{AA'}$ for
+$(x, y) \in \C^4 \oplus \C^4$. The symplectic form becomes
+$\epsilon \otimes \epsilon \otimes \epsilon$, so the involution $\varsigma$
+exchanging the indices $A$ and $\theta$ of $w_{AA'\theta}$ is symplectic.
+The forms
+\[
+ F_{M,c} := W_M + c_0 + c_1 e_1(G_0 U) + c_2 e_2(G_0 U) + c_3 e_3(G_0 U) + c_4 e_4(G_0 U)
+\]
+are invariant under the congruences by $A_S \otimes 1$, $A_S \in \SL(S)$,
+and span a $10$-dimensional space containing all $F_M$ (a machine dimension
+count shows that they are all the $\SL(S)$-invariant elements of
+$\mathcal{P}$).
+
+\begin{proposition}[Quadric model (computation)]
+\label{prop:quadric-model}
+$\varsigma^* F_{M,c} = W_{-M} + \Wt_q$, where $q$ is the binary quartic with
+coefficients $(q_0, \dots, q_4) = (c_4, -c_3, c_2, -c_1, c_0)$ in the
+normalisation~\eqref{eq:quartic}. In particular $X_M$ is
+$\Sp(8,\C)$-equivalent to the quadric section
+\begin{equation}
+\label{eq:quadric-model}
+ W_M(U) = \Wt_q(U), \qquad q(v) = -J(M)\, v_0^4 + I(M)\, v_0^3 v_1 - 4 v_0 v_1^3 ,
+\end{equation}
+and the quartic $q$ satisfies $I(q) = I(M)$, $J(q) = J(M)$ and has the
+simple root $v_0 = 0$.
+\end{proposition}
+
+\begin{proof}[Verification]
+The first statement was checked by applying~\eqref{eq:sp-on-forms} to
+$F_{M,c}$ with symbolic $m_k$ and $c_k$. For $F_M$ we have
+$c = (0, 1, 0, -\tfrac14 I, -J)$, and the invariants of $q$ are computed
+from~\eqref{eq:IJ} by hand.
+\end{proof}
+
+Thus an integrable equation is the difference of two pure half-Weyl forms
+of opposite chirality whose quartics have the same invariants. This is the
+slice in which the classification of~\cite{DF10} is carried out: there a
+Pl\"ucker form is normalised to a pair of binary quartics $(p, q)$, and the
+integrable nondegenerate cases found by case-by-case analysis
+in~\cite[proof of Theorem~4]{DF10} are the pairs of Petrov types $(I, I)$
+with the same cross-ratio, $(II, II)$, $(II, D)$, $(III, III)$,
+$(III, N)$, and $(III, O)$. These are precisely the pairs produced
+by~\eqref{eq:quadric-model}: for $I^3 \neq 27 J^2$ both quartics are of
+type $I$ with equal invariants; for $I^3 = 27 J^2 \neq 0$ the quartic $q$
+has one double and two simple roots while $M$ is of type $II$ or $D$; and
+for $I = J = 0$ we get $q = -4 v_0 v_1^3$ of type $III$ while $M$ is of
+type $III$, $N$, or $O$.
+
+\subsection{Special linear groups over quartic algebras}
+
+Let $\mathcal{A}$ be a commutative $\C$-algebra of dimension $4$ with a
+linear form $\lambda \colon \mathcal{A} \to \C$ such that
+$(a, b) \mapsto \lambda(ab)$ is nondegenerate; for instance
+$\mathcal{A} = \C[t]/(f)$ for a monic quartic $f$, with $\lambda$ the
+coefficient of $t^3$. For $v, w \in \mathcal{A}^2$ let
+$\det\nolimits_{\mathcal{A}}(v, w) = v_1 w_2 - v_2 w_1 \in \mathcal{A}$. Then
+$\omega_\lambda(v, w) := \lambda(\det\nolimits_{\mathcal{A}}(v, w))$ is a
+symplectic form on $\mathcal{A}^2 \cong \C^8$, preserved by the
+$12$-dimensional group $\SL_2(\mathcal{A})$.
+
+\begin{proposition}[Invariant sections of $\SL_2(\mathcal{A})$]
+\label{prop:sl2A}
+\begin{enumerate}[label=\textup{(\roman*)}]
+\item For every symmetric bilinear form $b$ on $\mathcal{A}$, the function
+\[
+ \Phi_b(v_1, v_2, v_3, v_4) := b(d_{12}, d_{34}) - b(d_{13}, d_{24}) + b(d_{14}, d_{23}),
+ \qquad d_{ij} := \det\nolimits_{\mathcal{A}}(v_i, v_j),
+\]
+is an $\SL_2(\mathcal{A})$-invariant alternating $4$-form on
+$\mathcal{A}^2$, and $\Phi_b = 0$ if $b(a, a') = \mu(a a')$ for a linear
+form $\mu$.
+\item For $\mathcal{A} = \C^4$, so that $\SL_2(\mathcal{A}) = \SL_2(\C)^4$
+acts on $\C^8 = \bigoplus_i \C^2_{(x_i, y_i)}$, the
+$\SL_2(\mathcal{A})$-invariant elements of $\mathcal{P}$ are exactly the
+general heavenly forms
+$\alpha u_{12} u_{34} + \beta u_{13} u_{24} + \gamma u_{14} u_{23}$,
+$\alpha + \beta + \gamma = 0$. Consequently, the general heavenly equations being
+integrable~\cite{DF10}, the identity component of the stabiliser of each of
+them is the image of $\SL_2(\C)^4$.
+\item \textup{(computation)} For $\mathcal{A} = \C[t]/(f)$ with
+$f = t^4$, $t^3(t-1)$, $t^2(t-1)^2$, $t^2(t^2-1)$, and $t(t^2-1)(t-3)$,
+the space of $\slalg_2(\mathcal{A})$-invariant elements of $\mathcal{P}$ is
+$2$-dimensional. The members of these pencils that we sampled (two or three
+per algebra, excluding one degenerate member for $f = t^2(t-1)^2$) pass the
+Gibbons--Tsarev test numerically, have stabilisers of dimension
+$14, 13, 13, 12, 12$, and have half-Weyl quartics of Petrov type
+$N$, $III$, $D$, $II$, $I$, respectively: the root multiplicities of the
+half-Weyl quartic are those of $f$.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+(i) $\det\nolimits_{\mathcal{A}}$ is invariant under $\SL_2(\mathcal{A})$,
+and $\Phi_b$ is the alternation of $b(d_{12}, d_{34})$. If
+$b(a,a') = \mu(aa')$, then
+$\Phi_b = \mu(d_{12} d_{34} - d_{13} d_{24} + d_{14} d_{23}) = 0$ by the
+Pl\"ucker relation for four vectors in $\mathcal{A}^2$.
+
+(ii) Let $\omega_i = dx_i \wedge dy_i$. In
+$\Lambda^4 (\bigoplus_i \C^2_i)^* = \bigoplus \bigotimes_i \Lambda^{k_i} (\C^2_i)^*$
+only the summands with all $k_i \in \{0, 2\}$ contain invariants of
+$\SL_2(\C)^4$, so the invariant $4$-forms are spanned by the six forms
+$\omega_i \wedge \omega_j$, $i < j$. On $L_U$, with
+$v_k = (e_k, U e_k)$, we have $\omega_i(v_k, v_l) = \delta_{ik} u_{il} - \delta_{il} u_{ik}$,
+and therefore $\omega_i \wedge \omega_j$ restricts to
+$\pm (u_{ik} u_{jl} - u_{il} u_{jk}) = \pm U_{ij,kl}$, where
+$\{k, l\}$ is the complement of $\{i, j\}$. Since
+$U_{12,34} - U_{13,24} + U_{14,23} = 0$, the restrictions span the pencil
+generated by $U_{13,24} = u_{12} u_{34} - u_{14} u_{23}$ and
+$U_{12,34} = u_{13} u_{24} - u_{14} u_{23}$, which is the family of general
+heavenly forms. The last assertion follows from
+Theorem~\ref{thm:homogeneity}\textup{(iii)}: the stabiliser has dimension
+$12 = \dim \SL_2(\C)^4$.
+
+(iii) By machine: the invariants were computed by exact linear algebra on
+$\mathcal{P}$, the stabilisers by exact linear algebra on
+$\spalg(8,\C)$, and the Gibbons--Tsarev polynomial and the half-Weyl
+quartics were evaluated with $40$-digit arithmetic at random points.
+\end{proof}
+
+Part~(ii) is the invariant form of the observation
+of~\cite[Sections~3.4 and~3.5]{DF10} that the general heavenly equation is
+governed by a splitting of $\C^8$ into four symplectic planes, and
+part~(iii) matches the splittings $\C^8 = \bigoplus_i V^{2 k_i}$ described
+there and the partitions $(k_i)$ of $4$ attached to the six equations
+in~\cite[Section~4.2]{KM14}: for $f$ with root multiplicities $(k_i)$,
+$\mathcal{A} = \prod_i \C[\varepsilon]/(\varepsilon^{k_i})$ and
+$\mathcal{A}^2 = \bigoplus_i (\C[\varepsilon]/(\varepsilon^{k_i}))^2$. It
+suggests that the Petrov type of an integrable equation is the isomorphism
+type of a quartic algebra $\mathcal{A}$ with
+$\slalg_2(\mathcal{A}) \subset \operatorname{Lie} \Stab(X)$, the excess
+$\dim \Stab(X) - 12 = \dim \Stab_{\GL_2}(M)$ being accounted for by
+automorphisms of $\mathcal{A}$; see Problem~\ref{prob:algebra}.
+
+% =====================================================================
+\section{Open problems}
+\label{sec:open}
+
+\begin{problem}[The quartic-algebra model]
+\label{prob:algebra}
+Prove without computer assistance that for every binary quartic $M \neq 0$
+the hypersurface $X_M$ is a member of the pencil of
+$\SL_2(\mathcal{A})$-invariant sections of
+Proposition~\ref{prop:sl2A}, where $\mathcal{A} = \C[t]/(f)$ and $f$ has the
+root multiplicities of $M$, and describe $\Stab(X_M)$ as an extension of
+$\SL_2(\mathcal{A})$. Together with Proposition~\ref{prop:cubic} this would
+give a proof that every $X_M$ is integrable which is independent
+of~\cite{DF10} and of Proposition~\ref{prop:cone-symmetry}.
+\end{problem}
+
+\begin{problem}[A conceptual proof of the cone symmetries]
+\label{prob:cone}
+Find a hand proof of the identity $Z_\kappa \cdot F_M = 0$ of
+Proposition~\ref{prop:cone-symmetry}, for instance by decomposing
+$\Lambda^4_0 \C^8$ under $\SL(S) \times \SL(S') \times \SL(T)$ as in
+Section~\ref{sec:models}.
+\end{problem}
+
+\begin{problem}[Real forms]
+\label{prob:real}
+Classify the real integrable SMA equations in four dimensions. For symbols
+of neutral signature the spinor spaces are real and the classification
+should be by real binary quartics under $\GL_2(\R)$; for the other
+signatures the two spinor spaces are exchanged or carry quaternionic
+structures. Determine which real forms of each $X_M$ occur, in the spirit of
+the real descent of~\cite{Jos26}.
+\end{problem}
+
+\begin{problem}[General Hirota-type equations]
+\label{prob:hirota}
+By~\cite[Theorem~3]{FKN21} every nondegenerate integrable Hirota-type
+equation $F(D^2 u) = 0$ in four dimensions is of SMA type. Extend the
+prolongation of Sections~\ref{sec:second}--\ref{sec:fourth} from Pl\"ucker
+forms to arbitrary hypersurface germs in $\Sym_4(\C)$, so as to recover this
+theorem and Theorem~\ref{thm:normal-form} simultaneously from the
+Gibbons--Tsarev test.
+\end{problem}
+
+% =====================================================================
+\begin{thebibliography}{99}
+
+\bibitem{BFKN20}
+S.~Berjawi, E.~V.~Ferapontov, B.~S.~Kruglikov, and V.~S.~Novikov,
+\emph{Second-order PDEs in 4D with half-flat conformal structure},
+Proc.\ R.\ Soc.\ A \textbf{476} (2020), 20190642,
+\url{https://doi.org/10.1098/rspa.2019.0642},
+\url{https://arxiv.org/abs/2002.00373}.
+
+\bibitem{CK21}
+D.~M.~J.~Calderbank and B.~Kruglikov,
+\emph{Integrability via geometry: dispersionless differential equations in three and four dimensions},
+Comm.\ Math.\ Phys.\ \textbf{382} (2021), 1811--1841,
+\url{https://doi.org/10.1007/s00220-020-03913-y},
+\url{https://arxiv.org/abs/1612.02753}.
+
+\bibitem{DF10}
+B.~Doubrov and E.~V.~Ferapontov,
+\emph{On the integrability of symplectic Monge--Amp\`ere equations},
+J.\ Geom.\ Phys.\ \textbf{60} (2010), 1604--1616,
+\url{https://doi.org/10.1016/j.geomphys.2010.05.009},
+\url{https://arxiv.org/abs/0910.3407}.
+
+\bibitem{FHK10}
+E.~V.~Ferapontov, L.~Hadjikos, and K.~R.~Khusnutdinova,
+\emph{Integrable equations of the dispersionless Hirota type and hypersurfaces in the Lagrangian Grassmannian},
+Int.\ Math.\ Res.\ Not.\ IMRN (2010), no.~3, 496--535,
+\url{https://doi.org/10.1093/imrn/rnp134},
+\url{https://arxiv.org/abs/0705.1774}.
+
+\bibitem{FK04b}
+E.~V.~Ferapontov and K.~R.~Khusnutdinova,
+\emph{Hydrodynamic reductions of multi-dimensional dispersionless PDEs: the test for integrability},
+J.\ Math.\ Phys.\ \textbf{45} (2004), 2365--2377,
+\url{https://doi.org/10.1063/1.1738951},
+\url{https://arxiv.org/abs/nlin/0312015}.
+
+\bibitem{FKN21}
+E.~V.~Ferapontov, B.~Kruglikov, and V.~Novikov,
+\emph{Integrability of dispersionless Hirota-type equations and the symplectic Monge--Amp\`ere property},
+Int.\ Math.\ Res.\ Not.\ IMRN (2021), no.~18, 14220--14251,
+\url{https://doi.org/10.1093/imrn/rnaa025},
+\url{https://arxiv.org/abs/1707.08070}.
+
+\bibitem{GT96}
+J.~Gibbons and S.~P.~Tsarev,
+\emph{Reductions of the Benney equations},
+Phys.\ Lett.\ A \textbf{211} (1996), 19--24,
+\url{https://doi.org/10.1016/0375-9601(95)00954-X}.
+
+\bibitem{Hus94}
+V.~Husain,
+\emph{Self-dual gravity as a two-dimensional theory and conservation laws},
+Classical Quantum Gravity \textbf{11} (1994), no.~4, 927--937.
+
+\bibitem{Jos26}
+K.~Josefsson,
+\emph{Linearisability of higher-dimensional dispersionless Hirota equations: two-flat hyperplane sections of Lagrangian Grassmannians},
+manuscript (2026).
+
+\bibitem{KM14}
+B.~Kruglikov and O.~Morozov,
+\emph{Integrable dispersionless PDEs in 4D, their symmetry pseudogroups and deformations},
+Lett.\ Math.\ Phys.\ \textbf{105} (2015), 1703--1723,
+\url{https://doi.org/10.1007/s11005-015-0800-z},
+\url{https://arxiv.org/abs/1410.7104}.
+
+\bibitem{Pen60}
+R.~Penrose,
+\emph{A spinor approach to general relativity},
+Ann.\ Physics \textbf{10} (1960), 171--201.
+
+\bibitem{PR86}
+R.~Penrose and W.~Rindler,
+\emph{Spinors and space-time. Vol.~2: Spinor and twistor methods in space-time geometry},
+Cambridge Monographs on Mathematical Physics, Cambridge University Press, Cambridge, 1986.
+
+\bibitem{Ple75}
+J.~F.~Pleba\'nski,
+\emph{Some solutions of complex Einstein equations},
+J.\ Math.\ Phys.\ \textbf{16} (1975), 2395--2402.
+
+\end{thebibliography}
+
+\end{document}

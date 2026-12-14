@@ -1,0 +1,9 @@
+.lake/
+paper/*.aux
+paper/*.log
+paper/*.fls
+paper/*.fdb_latexmk
+paper/*.out
+paper/*.toc
+
+_site/

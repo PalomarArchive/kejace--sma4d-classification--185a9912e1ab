@@ -1,0 +1,231 @@
+version: "v0.4"
+
+project:
+  name: "Algebraic prolongation of integrable 4D symplectic Monge-Ampere equations (SMA-4D)"
+  description: >-
+    Complete, pure-Mathlib Lean 4 formalization of all main results of the companion
+    manuscript (Theorems 1.1, 1.2(i)-(iii), 1.3, and Proposition 8.2) over an
+    arbitrary algebraically closed field K of characteristic 0: (1) fourth-order
+    algebraic prolongation of the formal three-phase Gibbons-Tsarev test on the
+    42-dimensional primitive Plucker space of LG(4, 8) to the universal binary-quartic
+    normal form F_M(U) = tr(G_0 U) + W_M(U) - (1/4) I(M) e_3(G_0 U) - J(M) det U
+    at every nondegenerate point (Theorem 1.1); (2) unconditional formal
+    Gibbons-Tsarev integrability of every X_M without external [DF10] input,
+    transitivity of Stab_{Sp(8, K)}(X_M) on the nondegenerate locus X_M^{nd},
+    and completeness of the GL_2(K)-orbit invariant SpEquiv(F_M, F_{M'}) <-> GL2Equiv(M, M')
+    (Theorem 1.2(i)-(ii)); (3) the infinitesimal Lie-algebra stabilizer dimension
+    formula dim_K stab_{sp(8, K)}(X_M) = 12 + dim_K stab_{gl(2, K)}(M), taking
+    values 16, 14, 13, 13, 12, 12 for Petrov types O, N, III, D, II, I
+    (Theorem 1.2(iii)); (4) both realization and exhaustive classification of
+    all formally GT-integrable 4D SMA hypersurfaces into the six Doubrov-Ferapontov
+    normal forms (linear wave, second heavenly, modified heavenly, first heavenly,
+    Husain, and general heavenly), pairwise Sp(8, K)-inequivalence of all six
+    Petrov families, and the exact S_3 projective permutation modulus of the general
+    heavenly family (Theorem 1.3); and (5) kernel verification of the explicit
+    sp(8, K) cone symmetries Z_kappa . F_M = 0 (Proposition 8.2). Verified across
+    Lean 4.36 module files using only standard foundational axioms.
+  license: "Apache-2.0"
+  authors:
+    - "Kristoffer Josefsson"
+  responsible_maintainers:
+    - "Kristoffer Josefsson"
+
+classification:
+  arxiv:
+    - "nlin.SI"
+    - "math.DG"
+    - "math.AG"
+  msc2020:
+    - "35Q51"
+    - "35A30"
+    - "53A20"
+    - "53D12"
+    - "37K10"
+
+sources:
+  - title: "Algebraic prolongation of integrable symplectic Monge-Ampere equations in four dimensions: binary quartics, Petrov types, and the six Doubrov-Ferapontov normal forms"
+    authors:
+      - "Kristoffer Josefsson"
+    contributors:
+      - name: "Kristoffer Josefsson"
+        role: "author"
+    id: "sma4d-algebraic-prolongation-2026"
+    type: "preprint"
+    location: "paper/sma4d-algebraic-prolongation.tex (Theorems 1.1, 1.2, 1.3, Proposition 8.2)"
+    relationship: "formalizes"
+    note: "Companion manuscript included under paper/."
+    license: "Apache-2.0"
+    author_endorsement: "participated"
+  - title: "On the integrability of symplectic Monge-Ampere equations"
+    authors:
+      - "B. Doubrov"
+      - "E. V. Ferapontov"
+    id: "doi:10.1016/j.geomphys.2010.05.009; arXiv:0910.3407"
+    type: "article"
+    relationship: "background"
+    note: "Original classification of integrable 4D symplectic Monge-Ampere equations by hydrodynamic reductions into six normal forms."
+    author_endorsement: "not-contacted"
+  - title: "Integrability of dispersionless Hirota-type equations and the symplectic Monge-Ampere property"
+    authors:
+      - "E. V. Ferapontov"
+      - "B. Kruglikov"
+      - "V. Novikov"
+    id: "doi:10.1093/imrn/rnaa025; arXiv:1707.08070"
+    type: "article"
+    relationship: "background"
+    note: "Shows that every nondegenerate integrable 4D Hirota-type equation is of SMA type and relates hydrodynamic integrability to half-flat conformal geometry."
+    author_endorsement: "not-contacted"
+  - title: "Integrable dispersionless PDEs in 4D, their symmetry pseudogroups and deformations"
+    authors:
+      - "B. Kruglikov"
+      - "O. Morozov"
+    id: "doi:10.1007/s11005-015-0800-z; arXiv:1410.7104"
+    type: "article"
+    relationship: "background"
+    note: "Identifies the Petrov-type labelling and sp(8, C) symmetry algebra dimensions 16, 14, 13, 13, 12, 12 of the six 4D integrable SMA equations."
+    author_endorsement: "not-contacted"
+  - title: "Reductions of the Benney equations"
+    authors:
+      - "J. Gibbons"
+      - "S. P. Tsarev"
+    id: "doi:10.1016/0375-9601(95)00954-X"
+    type: "article"
+    relationship: "background"
+    note: "Origin of the Gibbons-Tsarev compatibility system."
+    author_endorsement: "not-contacted"
+
+related_formalizations: []
+
+status:
+  scope: "complete"
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+    - "propext"
+    - "Classical.choice"
+    - "Quot.sound"
+  main_results:
+    - declaration: "Sma4DChallenge.thm_1_1_prolongation_normal_form"
+      file: "Challenge.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "comparator.json"
+      literature_dependencies: []
+    - declaration: "Sma4DChallenge.thm_1_2_homogeneity_and_invariant"
+      file: "Challenge.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "comparator.json"
+      literature_dependencies: []
+    - declaration: "Sma4DChallenge.thm_1_2_lie_symmetry_dimension"
+      file: "Challenge.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "comparator.json"
+      literature_dependencies: []
+    - declaration: "Sma4DChallenge.thm_1_3_six_df_realization"
+      file: "Challenge.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "comparator.json"
+      literature_dependencies: []
+    - declaration: "Sma4DChallenge.thm_1_3_six_df_classification"
+      file: "Challenge.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "comparator.json"
+      literature_dependencies: []
+    - declaration: "Sma4DChallenge.prop_8_2_explicit_cone_symmetries"
+      file: "Challenge.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "comparator.json"
+      literature_dependencies: []
+
+automation:
+  methods:
+    - method: "agent"
+      models:
+        - "claude-opus-5-5"
+        - "gemini-3-pro"
+      framework: "aimax / Lean 4.36"
+      tool_setup: "Lean 4 v4.36.0 with Mathlib v4.36.0, etale slot governance, lake comparator"
+      cost:
+        wall_time: "~3 hours"
+        spend_usd: "subscription quota"
+        hardware: "Linux x86_64 workstation (40 cores, 250 GB RAM)"
+      prompting_notes: "Modular pure-Mathlib Lean 4.36 formalization with standalone Challenge.lean, independent con-ron and nanoda kernel checks, and zero external CAS trust."
+  spend_usd: "subscription quota"
+  notes: "Zero custom axioms, zero sorry, zero native_decide."
+
+fidelity:
+  divergences: >-
+    All six flagship results of the companion manuscript (Theorems 1.1,
+    1.2(i)-(iii), 1.3, and Proposition 8.2) are formalized unconditionally over
+    any algebraically closed field K of characteristic 0 (strictly generalizing
+    K = C; Theorem 1.2(iii) and Proposition 8.2 hold over any field of
+    characteristic 0 without algebraic closure). Three explicit scope remarks
+    clarify the exact mathematical boundary:
+    (1) Formal algebraic Gibbons-Tsarev test vs. PDE hydrodynamic reductions:
+    IsGTIntegrable formalizes Definition 2.2 of the manuscript (vanishing of the
+    cleared five-term three-phase Gibbons-Tsarev polynomial P_U(x, y, z) on all
+    null triples at every nondegenerate point of the Plucker hyperplane section
+    in LG(4, 8)). The background PDE equivalence between hydrodynamic-reduction
+    integrability of 4D second-order PDEs and the formal algebraic GT test
+    (cited from [DF10], [FKN21], and [Jos26]) is external PDE context and not
+    formalized; inside the formal algebraic framework, unconditional
+    GT-integrability of all universal normal forms X_M and all six
+    Doubrov-Ferapontov equations is proved directly in Lean without citing [DF10].
+    (2) Infinitesimal / Lie-algebra symmetry dimension in Theorem 1.2(iii):
+    thm_1_2_lie_symmetry_dimension proves the exact vector-space dimension
+    Module.finrank K (lieStabSp8 (universalForm M)) = 12 + Module.finrank K (lieStabGL2 M)
+    of the infinitesimal stabilizer Lie algebra in sp(8, K) (matching
+    Kruglikov-Morozov [KM14] and the updated Theorem 1.2(iii) wording in the
+    manuscript), rather than constructing an algebraic-group dimension theory for
+    Stab_{Sp(8, K)}(X_M) in Mathlib.
+    (3) Section 9 auxiliary models: the two supplementary structural models in
+    Section 9 of the manuscript (Propositions 9.1 and 9.2, the quadric model and
+    SL_2(A)-invariant sections) are expository/structural remarks not needed for
+    Theorems 1.1-1.3 and are not included in Challenge.lean.
+
+review:
+  status: "self-assessed"
+  reviewers:
+    - "Kristoffer Josefsson"
+  notes: "Verified via lake build Solution, standalone Mathlib-only Challenge.lean compilation, #print axioms audit, leanexport + con-ron --verified + nanoda_bin, check-lean-sources.py, and validate-formalization.rb."
+
+alignment:
+  namespace: "Sma4DChallenge"
+  statements:
+    - source: "Manuscript Theorem 1.1 (Prolongation and normal form at any nondegenerate point p in X^{nd})"
+      lean: "Sma4DChallenge.thm_1_1_prolongation_normal_form"
+      module: "Challenge"
+      status: "proved"
+      note: "Proves both the existence of the universal normal form F_M and an explicit g in Sp(8, K) sending the given nondegenerate point p to L_0 with g(X) = X_M, over any [Field K] [CharZero K] [IsAlgClosed K]."
+    - source: "Manuscript Theorem 1.2(i)-(ii) (Homogeneity on X^{nd}, unconditional GT-integrability of every X_M, and complete GL_2(K)-orbit invariant)"
+      lean: "Sma4DChallenge.thm_1_2_homogeneity_and_invariant"
+      module: "Challenge"
+      status: "proved"
+      note: "Proves unconditional IsGTIntegrable (universalForm M) for every binary quartic M (closing the manuscript's external [DF10] sufficiency dependency), transitivity of Stab_{Sp(8, K)}(X_M) and Stab_{Sp(8, K)}(X) on X^{nd}, and SpEquiv (universalForm M) (universalForm M') <-> GL2Equiv M M'."
+    - source: "Manuscript Theorem 1.2(iii) (Lie-algebra / infinitesimal symmetry dimension 12 + dim stab_{gl_2}(M) and values 16, 14, 13, 13, 12, 12)"
+      lean: "Sma4DChallenge.thm_1_2_lie_symmetry_dimension"
+      module: "Challenge"
+      status: "proved"
+      note: "Proves Module.finrank K (lieStabSp8 (universalForm M)) = 12 + Module.finrank K (lieStabGL2 M) over any [Field K] [CharZero K], together with the six exact Petrov-type dimensions 16, 14, 13, 13, 12, 12."
+    - source: "Manuscript Theorem 1.3, realization / surjectivity half (GT-integrability of all six Doubrov-Ferapontov equations and explicit Petrov dictionary)"
+      lean: "Sma4DChallenge.thm_1_3_six_df_realization"
+      module: "Challenge"
+      status: "proved"
+      note: "Proves unconditional IsGTIntegrable for all six Doubrov-Ferapontov normal forms and explicit Sp(8, K)-equivalences matching Table 1 for every Petrov type O, N, III, D, II, I (including every type-I modulus mu with 1 - 9 mu^2 != 0)."
+    - source: "Manuscript Theorem 1.3, classification half (exhaustiveness, pairwise Sp(8, K)-inequivalence of all six Petrov types, and exact S_3 cross-ratio modulus)"
+      lean: "Sma4DChallenge.thm_1_3_six_df_classification"
+      module: "Challenge"
+      status: "proved"
+      note: "Proves that every IsGTIntegrable Plucker form is Sp(8, K)-equivalent to one of the six Doubrov-Ferapontov normal forms, all 15 pairs of distinct Petrov families are Sp(8, K)-inequivalent, and two general heavenly equations are Sp(8, K)-equivalent iff their triples (alpha, beta, -(alpha+beta)) agree up to a nonzero scalar and S_3 permutation."
+    - source: "Manuscript Proposition 8.2 (Explicit sp(8, K) cone symmetries Z_kappa . F_M = 0)"
+      lean: "Sma4DChallenge.prop_8_2_explicit_cone_symmetries"
+      module: "Challenge"
+      status: "proved"
+      note: "Kernel-verifies the exact polynomial identity Z_kappa . F_M = 0 identically for every binary quartic M, symmetric 2x2 matrix kappa, and symmetric 4x4 matrix U over any [Field K] [CharZero K]."
+
+acknowledgements: "Built with Lean 4 (v4.36.0), Mathlib, and Palomar Registry tooling."

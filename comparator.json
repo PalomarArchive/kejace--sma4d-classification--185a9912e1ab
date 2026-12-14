@@ -1,0 +1,18 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "Sma4DChallenge.thm_1_1_prolongation_normal_form",
+    "Sma4DChallenge.thm_1_2_homogeneity_and_invariant",
+    "Sma4DChallenge.thm_1_2_lie_symmetry_dimension",
+    "Sma4DChallenge.thm_1_3_six_df_realization",
+    "Sma4DChallenge.thm_1_3_six_df_classification",
+    "Sma4DChallenge.prop_8_2_explicit_cone_symmetries"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}
