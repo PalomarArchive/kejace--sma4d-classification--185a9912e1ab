@@ -93,6 +93,15 @@ sources:
     relationship: "background"
     note: "Origin of the Gibbons-Tsarev compatibility system."
     author_endorsement: "not-contacted"
+  - title: "Linearisability of higher-dimensional dispersionless Hirota equations: two-flat hyperplane sections of Lagrangian Grassmannians"
+    authors:
+      - "Kristoffer Josefsson"
+    id: "https://github.com/kejace/fkn-5d-linearizability (commit d12e747, paper/fkn-5d-linearizability.pdf)"
+    type: "preprint"
+    location: "Proposition 5.1, Lemma 5.2, Problem 8.2"
+    relationship: "background"
+    note: "Companion public manuscript cited as [Jos26]; supplies the cleared five-term Gibbons-Tsarev residual polynomial (Lemma 5.2, used in Definition 2.2 here), the paper-proof implication from hydrodynamic reductions to the formal GT test (Proposition 5.1), and poses the 4D algebraic prolongation classification (Problem 8.2)."
+    author_endorsement: "participated"
 
 related_formalizations: []
 
