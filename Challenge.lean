@@ -68,7 +68,10 @@ def symOuter {K : Type*} [Field K] (u v : Vec4 K) : Mat4 K :=
 /-- Polarisation `M(p, q, r, s)` of a binary quartic `M`. -/
 def quarticPolar {K : Type*} [CommRing K] (M : BinaryQuartic K) (p q r s : Vec2 K) : K :=
   ∑ a : Fin 2, ∑ b : Fin 2, ∑ c : Fin 2, ∑ d : Fin 2,
-    M ⟨a.val + b.val + c.val + d.val, by omega⟩ * p a * q b * r c * s d
+    M ⟨a.val + b.val + c.val + d.val,
+        Nat.lt_succ_of_le (Nat.add_le_add (Nat.add_le_add (Nat.add_le_add
+          (Nat.le_of_lt_succ a.isLt) (Nat.le_of_lt_succ b.isLt))
+          (Nat.le_of_lt_succ c.isLt)) (Nat.le_of_lt_succ d.isLt))⟩ * p a * q b * r c * s d
 
 /-- Classical invariant `I(M) = m₀ m₄ - 4 m₁ m₃ + 3 m₂²`. -/
 def invI {K : Type*} [CommRing K] (M : BinaryQuartic K) : K :=
@@ -148,7 +151,8 @@ def graphFrame {K : Type*} [Ring K] (U : Mat4 K) : Frame4 K :=
 
 /-- Helper indexing `Fin 8` into `Fin 4 ⊕ Fin 4`. -/
 def rowIdx (k : Fin 8) : Fin 4 ⊕ Fin 4 :=
-  if h : k.val < 4 then Sum.inl ⟨k.val, h⟩ else Sum.inr ⟨k.val - 4, by omega⟩
+  if h : k.val < 4 then Sum.inl ⟨k.val, h⟩
+  else Sum.inr ⟨k.val - 4, Nat.sub_lt_left_of_lt_add (Nat.le_of_not_lt h) k.isLt⟩
 
 /-- The `4 × 4` minor of an `8 × 4` frame `L` on rows `(r₀, r₁, r₂, r₃) ∈ (Fin 8)⁴`. -/
 def frameMinor {K : Type*} [CommRing K] (r : Fin 4 → Fin 8) (L : Frame4 K) : K :=
@@ -295,13 +299,16 @@ def IsSpTransitive {K : Type*} [Field K] (F : Frame4 K → K) : Prop :=
 /-! ## Symplectic Lie algebra `sp(8, K)` and explicit cone symmetries -/
 
 /-- An element `Z = [[α, β], [γ, -αᵀ]]` of the symplectic Lie algebra `sp(8, K)`. -/
-@[ext]
 structure Sp8Lie (K : Type*) [CommRing K] where
   alpha : Mat4 K
   beta : Mat4 K
   gamma : Mat4 K
   beta_symm : beta.IsSymm
   gamma_symm : gamma.IsSymm
+
+theorem Sp8Lie.ext {K : Type*} [CommRing K] {X Y : Sp8Lie K}
+    (ha : X.alpha = Y.alpha) (hb : X.beta = Y.beta) (hc : X.gamma = Y.gamma) : X = Y := by
+  cases X; cases Y; cases ha; cases hb; cases hc; rfl
 
 instance {K : Type*} [CommRing K] : Zero (Sp8Lie K) where
   zero := ⟨0, 0, 0, isSymm_zero, isSymm_zero⟩
@@ -344,10 +351,11 @@ def block4 {K : Type*} (P Q S R : Mat2 K) : Mat4 K :=
   Matrix.of fun i j ↦
     if hi : i.val < 2 then
       if hj : j.val < 2 then P ⟨i.val, hi⟩ ⟨j.val, hj⟩
-      else Q ⟨i.val, hi⟩ ⟨j.val - 2, by omega⟩
+      else Q ⟨i.val, hi⟩ ⟨j.val - 2, Nat.sub_lt_left_of_lt_add (Nat.le_of_not_lt hj) j.isLt⟩
     else
-      if hj : j.val < 2 then S ⟨i.val - 2, by omega⟩ ⟨j.val, hj⟩
-      else R ⟨i.val - 2, by omega⟩ ⟨j.val - 2, by omega⟩
+      if hj : j.val < 2 then S ⟨i.val - 2, Nat.sub_lt_left_of_lt_add (Nat.le_of_not_lt hi) i.isLt⟩ ⟨j.val, hj⟩
+      else R ⟨i.val - 2, Nat.sub_lt_left_of_lt_add (Nat.le_of_not_lt hi) i.isLt⟩
+             ⟨j.val - 2, Nat.sub_lt_left_of_lt_add (Nat.le_of_not_lt hj) j.isLt⟩
 
 /-- The contracted `2 × 2` symmetric matrix `m_κ`. -/
 def mMat {K : Type*} [CommRing K] (M : BinaryQuartic K) (κ : Mat2 K) : Mat2 K :=
@@ -417,7 +425,8 @@ def lieStabSp8 {K : Type*} [Field K] (F : Frame4 K → K) : Submodule K (Sp8Lie 
             - U * (X.beta + Y.beta) * U =
           (X.gamma - X.alpha.transpose * U - U * X.alpha - U * X.beta * U) +
           (Y.gamma - Y.alpha.transpose * U - U * Y.alpha - U * Y.beta * U) := by
-        rw [Matrix.transpose_add, add_mul, mul_add, mul_add, add_mul]; abel
+        rw [Matrix.transpose_add, add_mul, mul_add, mul_add, add_mul,
+          sub_add_sub_comm, sub_add_sub_comm, sub_add_sub_comm]
       have hbu : ((X.beta + Y.beta) * U).trace = (X.beta * U).trace + (Y.beta * U).trace := by
         rw [Matrix.add_mul, trace_add]
       rw [hmat, mul_add, trace_add, trace_add, hbu]; ring
