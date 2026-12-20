@@ -62,8 +62,8 @@ sources:
       - "E. V. Ferapontov"
     id: "doi:10.1016/j.geomphys.2010.05.009; arXiv:0910.3407"
     type: "article"
-    relationship: "background"
-    note: "Original classification of integrable 4D symplectic Monge-Ampere equations by hydrodynamic reductions into six normal forms."
+    relationship: "adapts"
+    note: "Original classification of integrable 4D symplectic Monge-Ampere equations by hydrodynamic reductions into six normal forms; the submitted realization and exhaustiveness theorems rederive this six-family classification in the formal algebraic Gibbons-Tsarev setting rather than the original hydrodynamic-reduction PDE setting."
     author_endorsement: "not-contacted"
   - title: "Integrability of dispersionless Hirota-type equations and the symplectic Monge-Ampere property"
     authors:
